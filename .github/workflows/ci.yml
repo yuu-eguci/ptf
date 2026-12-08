@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 公開が重なったときは、進行中のものを止めずに順番に実行します。
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build dev image
+        run: docker build -t ptf-dev .
+      - name: Install
+        run: docker run --rm -v "$PWD":/app ptf-dev npm ci
+      - name: Lint
+        run: docker run --rm -v "$PWD":/app ptf-dev npm run lint
+      - name: Test
+        run: docker run --rm -v "$PWD":/app ptf-dev npm run test:ci
+      - name: Build
+        run: docker run --rm -v "$PWD":/app ptf-dev npx ng build
+      # GitHub Pages は SPA の直接アクセスに 404.html を返すので、 index.html を複製しておきます。
+      - name: Add SPA fallback
+        run: sudo cp dist/ptf/browser/index.html dist/ptf/browser/404.html
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/ptf/browser
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

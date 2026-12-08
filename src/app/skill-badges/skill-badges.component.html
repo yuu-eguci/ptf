@@ -1,9 +1,8 @@
 <ul class="skill-badges">
-  <ng-container *ngFor="let dic of this.lis;">
+  @for (skill of lis; track skill.skillTitle) {
     <li>
-      <a>
-        <i ng class="{{dic.iClass}}" [ngStyle]="{ 'color': dic.color, 'background-color': dic.backgroundColor}"></i> {{dic.skillTitle}}
-      </a>
+      <i [class]="skill.iClass" [ngStyle]="{ 'color': skill.color, 'background-color': skill.backgroundColor }" aria-hidden="true"></i>
+      {{ skill.skillTitle }}
     </li>
-  </ng-container>
+  }
 </ul>
