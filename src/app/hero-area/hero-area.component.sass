@@ -1,0 +1,5 @@
+// 切り替え条件は src/index.html の preload と同じにします。ずれると画像を二重に読み込みます。
+.single-welcome-slide
+  background-image: var(--hero-image)
+  @media (max-width: 480px)
+    background-image: var(--hero-image-mobile)

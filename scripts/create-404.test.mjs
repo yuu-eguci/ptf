@@ -26,14 +26,18 @@ test('除く preload が見つからないときは、気づけるようにエ�
   assert.throws(() => removeImagePreloads('<app-root></app-root>'), /preload/);
 });
 
-test('index.html はトップのヒーロー画像と同じ URL を優先度 high で preload します', async () => {
+test('index.html はヒーローの表示と同じ URL と条件で、画像を 1 枚だけ preload します', async () => {
   const index = await read('src/index.html');
   const page = await read('src/app/index-page/index-page.component.html');
-  const hero = page.match(/backgroundImagePath='([^']+)'/)[1];
+  const sass = await read('src/app/hero-area/hero-area.component.sass');
+  const desktop = page.match(/\bbackgroundImagePath="([^"]+)"/)[1];
+  const mobile = page.match(/\bmobileBackgroundImagePath="([^"]+)"/)[1];
+  const mobileMedia = sass.match(/@media (\(.+\))/)[1];
 
   const preloads = index.match(/<link rel="preload" as="image"[^>]*>/g) ?? [];
 
-  assert.equal(preloads.length, 1);
-  assert.ok(preloads[0].includes(`href="${hero}"`));
-  assert.ok(preloads[0].includes('fetchpriority="high"'));
+  assert.deepEqual(preloads, [
+    `<link rel="preload" as="image" href="${mobile}" media="${mobileMedia}" fetchpriority="high">`,
+    `<link rel="preload" as="image" href="${desktop}" media="not all and ${mobileMedia}" fetchpriority="high">`,
+  ]);
 });

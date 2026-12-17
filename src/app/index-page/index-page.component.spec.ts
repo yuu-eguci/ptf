@@ -28,9 +28,10 @@ describe('IndexPageComponent', () => {
     const root: HTMLElement = fixture.nativeElement;
     const urls = [
       ...Array.from(root.querySelectorAll('app-hero-area'), el => el.getAttribute('backgroundImagePath')),
+      ...Array.from(root.querySelectorAll('app-hero-area'), el => el.getAttribute('mobileBackgroundImagePath')),
       ...Array.from(root.querySelectorAll('app-index-item'), el => el.getAttribute('thumbnailUrl')),
     ];
-    expect(urls.length).toBe(4);
+    expect(urls.length).toBe(5);
     urls.forEach(url => expect(url).toMatch(/^\/assets\/img\/.+\.webp$/));
   });
 });

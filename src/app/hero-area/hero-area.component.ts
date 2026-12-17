@@ -9,5 +9,6 @@ import { Component, Input } from '@angular/core';
 export class HeroAreaComponent {
 
   @Input() backgroundImagePath = '';
+  @Input() mobileBackgroundImagePath = '';
 
 }
