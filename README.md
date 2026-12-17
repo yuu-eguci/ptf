@@ -56,7 +56,15 @@ cwebp -lossless -exact -z 9 -metadata none input.png -o output.webp
 
 ### トップのヒーロー画像
 
-- LCP を早めるため、`src/index.html` でヒーロー画像を preload する。画像を差し替えるときは、トップページの指定と preload の URL をそろえる。
+- 画面幅 480px 以下では、縦長に切り出した `hero2-mobile.webp` (960x1200) を使う。それより広い画面と `og:image` では `hero2.webp` (1920x1280) を使う。
+- LCP を早めるため、`src/index.html` でヒーロー画像を preload する。画像や切り替え幅を変えるときは、トップページの指定、`hero-area.component.sass`、preload の 3 か所をそろえる。ずれると画像を二重に読み込む。
+- モバイル用の画像は、構図が変わらないよう `hero2.webp` の中央から作る。
+
+```bash
+cwebp -q 90 -m 6 -sharp_yuv -metadata none -crop 448 0 1024 1280 -resize 960 1200 \
+  src/assets/img/bg-img/hero2.webp -o src/assets/img/bg-img/hero2-mobile.webp
+```
+
 - `404.html` はトップ以外への直接アクセスで使われるので、preload を入れない。
 
 ## 採点と移行の記録
