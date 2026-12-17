@@ -45,4 +45,21 @@ describe('HeaderAreaComponent', () => {
     expect(toggler.getAttribute('aria-expanded')).toBe('true');
     expect(toggler.getAttribute('aria-label')).toBe('Close menu');
   });
+
+  it('スクロールするとヘッダーに背景を付け、先頭へ戻ると外します', () => {
+    const header: HTMLElement = fixture.nativeElement.querySelector('.main-header-area');
+    const scroll = vi.spyOn(window, 'scrollY', 'get');
+    expect(header.classList).not.toContain('sticky');
+
+    scroll.mockReturnValue(1);
+    window.dispatchEvent(new Event('scroll'));
+    fixture.detectChanges();
+    expect(header.classList).toContain('sticky');
+
+    scroll.mockReturnValue(0);
+    window.dispatchEvent(new Event('scroll'));
+    fixture.detectChanges();
+    expect(header.classList).not.toContain('sticky');
+    scroll.mockRestore();
+  });
 });

@@ -22,6 +22,7 @@ export class HeaderAreaComponent implements OnInit {
 
   menuOpen = false;
   isMobile = false;
+  scrolled = false;
 
   ngOnInit() {
     this.onResize();
@@ -41,6 +42,11 @@ export class HeaderAreaComponent implements OnInit {
     if (!this.isMobile) {
       this.menuOpen = false;
     }
+  }
+
+  @HostListener('window:scroll')
+  onScroll() {
+    this.scrolled = window.scrollY > 0;
   }
 
   @HostListener('document:keydown.escape')
