@@ -1,0 +1,109 @@
+/*!
+ * scripts/icons.mjs で生成しています。直接編集しないでください。
+ * Font Awesome Free 5 (https://fontawesome.com/license/free) - Icons: CC BY 4.0, Fonts: SIL OFL 1.1
+ * devicon (https://github.com/devicons/devicon) - MIT License
+ * Elegant Icons (https://www.elegantthemes.com/blog/resources/elegant-icon-font) - MIT License
+ */
+
+@font-face {
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+  src: url("./fa-solid.woff2") format("woff2");
+}
+.fas {
+  display: inline-block;
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  font-style: normal;
+  line-height: 1;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.fa-chevron-right::before { content: "\f054"; }
+.fa-code::before { content: "\f121"; }
+.fa-envelope::before { content: "\f0e0"; }
+.fa-home::before { content: "\f015"; }
+.fa-motorcycle::before { content: "\f21c"; }
+.fa-palette::before { content: "\f53f"; }
+.fa-pen-nib::before { content: "\f5ad"; }
+.fa-qrcode::before { content: "\f029"; }
+.fa-server::before { content: "\f233"; }
+
+@font-face {
+  font-family: "Font Awesome 5 Brands";
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url("./fa-brands.woff2") format("woff2");
+}
+.fab {
+  display: inline-block;
+  font-family: "Font Awesome 5 Brands";
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.fa-facebook-square::before { content: "\f082"; }
+.fa-github::before { content: "\f09b"; }
+
+@font-face {
+  font-family: "devicon";
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url("./devicon.woff2") format("woff2");
+}
+[class^="devicon-"] {
+  display: inline-block;
+  font-family: "devicon";
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.devicon-angularjs-plain::before { content: "\ed54"; }
+.devicon-bootstrap-plain::before { content: "\e950"; }
+.devicon-csharp-plain::before { content: "\e9a0"; }
+.devicon-css3-plain::before { content: "\e9a1"; }
+.devicon-devicon-plain::before { content: "\e9b7"; }
+.devicon-django-plain::before { content: "\e9bd"; }
+.devicon-dot-net-plain-wordmark::before { content: "\e9cb"; }
+.devicon-git-plain::before { content: "\ea2d"; }
+.devicon-github-plain::before { content: "\ea29"; }
+.devicon-gitlab-plain::before { content: "\ea2b"; }
+.devicon-heroku-original::before { content: "\ea5d"; }
+.devicon-html5-plain::before { content: "\ea67"; }
+.devicon-javascript-plain::before { content: "\ea81"; }
+.devicon-linux-plain::before { content: "\eac9"; }
+.devicon-mysql-plain::before { content: "\eafd"; }
+.devicon-php-plain::before { content: "\eb68"; }
+.devicon-python-plain::before { content: "\eb9c"; }
+.devicon-typescript-plain::before { content: "\ec63"; }
+.devicon-visualstudio-plain::before { content: "\ec87"; }
+
+@font-face {
+  font-family: "ElegantIcons";
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url("./elegant-icons.woff2") format("woff2");
+}
+[class^="arrow_"] {
+  display: inline-block;
+  font-family: "ElegantIcons";
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.arrow_carrot-up::before { content: "\32"; }

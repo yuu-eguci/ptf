@@ -67,6 +67,15 @@ cwebp -q 90 -m 6 -sharp_yuv -metadata none -crop 448 0 1024 1280 -resize 960 120
 
 - `404.html` はトップ以外への直接アクセスで使われるので、preload を入れない。
 
+## アイコン
+
+- Font Awesome、devicon、ElegantIcons から、使うアイコンだけを抜き出したフォントを配信する。
+- アイコンを増減するときは、`scripts/icons.mjs` の一覧を編集してから次を実行し、`src/assets/icons` の生成物も commit する。登録漏れや更新忘れがあると、`npm run test:ci` が失敗する。
+
+```bash
+docker run --rm -v "$PWD":/app ptf-dev npm run icons
+```
+
 ## JavaScript
 
 - スクロール時のヘッダー背景と「トップへ戻る」ボタンは、Angular のコンポーネントで動かす。
