@@ -67,6 +67,12 @@ cwebp -q 90 -m 6 -sharp_yuv -metadata none -crop 448 0 1024 1280 -resize 960 120
 
 - `404.html` はトップ以外への直接アクセスで使われるので、preload を入れない。
 
+## JavaScript
+
+- スクロール時のヘッダー背景と「トップへ戻る」ボタンは、Angular のコンポーネントで動かす。
+- jQuery は、画像の拡大表示 (`magnific-popup`) のためだけに使う。使うページで import する。
+- `angular.json` の `scripts` は使わない。全ページで読み込まれるため。
+
 ## 採点と移行の記録
 
 - 移行前 (commit `a842b7c`) の採点と脆弱性の集計は [docs/assessment-a842b7c.md](docs/assessment-a842b7c.md) にある。

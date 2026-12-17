@@ -16,7 +16,6 @@ Last Update: Feb 22, 2019
     - 02.0 Spacing CSS
     - 03.0 Preloader CSS
     - 04.0 Heading CSS
-    - 05.0 Backtotop CSS
     - 06.0 Buttons CSS
     - 07.0 Header CSS
     - 08.0 Hero CSS
@@ -32,9 +31,7 @@ Last Update: Feb 22, 2019
 --------------------------------------------- */
 /* Import Fonts & All CSS */
 @import url(../../../node_modules/bootstrap/dist/css/bootstrap.min.css);
-@import url(../../../node_modules/animate.css/animate.min.css);
 @import url(./classy-nav.css);
-@import url(../../../node_modules/owl.carousel2/dist/assets/owl.carousel.min.css);
 @import url(../../../node_modules/magnific-popup/dist/magnific-popup.css);
 @import url(../../../node_modules/@fortawesome/fontawesome-free/css/all.min.css);
 @import url(../../../node_modules/devicon/devicon.min.css);
@@ -112,19 +109,6 @@ ul {
   background-position: center center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important; }
-
-.jarallax {
-  position: relative;
-  z-index: 0; }
-  .jarallax > .jarallax-img {
-    position: absolute;
-    object-fit: cover;
-    font-family: 'object-fit: cover';
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1; }
 
 .mfp-image-holder .mfp-close,
 .mfp-iframe-holder .mfp-close {
@@ -383,33 +367,6 @@ input:required {
   .section-heading.white h2 {
     color: #ffffff; }
 
-/* :: 5.0 Backtotop CSS */
-#scrollUp {
-  position: fixed;
-  right: 40px;
-  font-size: 20px;
-  line-height: 40px;
-  width: 40px;
-  height: 40px;
-  bottom: 40px;
-  background-color: #fc6060;
-  color: #ffffff;
-  text-align: center;
-  -webkit-transition-duration: 500ms;
-  -o-transition-duration: 500ms;
-  transition-duration: 500ms;
-  border-radius: 50%;
-  -webkit-box-shadow: 0 2px 40px 8px rgba(15, 15, 15, 0.15);
-  box-shadow: 0 2px 40px 8px rgba(15, 15, 15, 0.15);
-  z-index: 15962536; }
-  @media only screen and (max-width: 767px) {
-    #scrollUp {
-      right: 20px;
-      bottom: 20px; } }
-  #scrollUp:focus, #scrollUp:hover {
-    background-color: #000000;
-    color: #ffffff; }
-
 /* :: 6.0 Buttons CSS */
 .btn:focus {
   box-shadow: none; }
@@ -634,49 +591,6 @@ input:required {
   position: relative;
   z-index: 1;
   overflow: hidden; }
-  .welcome-slides .owl-prev,
-  .welcome-slides .owl-next {
-    -webkit-transition-duration: 500ms;
-    -o-transition-duration: 500ms;
-    transition-duration: 500ms;
-    width: 66px;
-    height: 66px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.1);
-    position: absolute;
-    top: 50%;
-    left: 70px;
-    margin-top: -33px;
-    z-index: 10;
-    text-align: center;
-    line-height: 70px;
-    color: #ffffff;
-    font-size: 30px; }
-    .welcome-slides .owl-prev:hover, .welcome-slides .owl-prev:focus,
-    .welcome-slides .owl-next:hover,
-    .welcome-slides .owl-next:focus {
-      background-color: #fc6060; }
-    @media only screen and (min-width: 768px) and (max-width: 991px) {
-      .welcome-slides .owl-prev,
-      .welcome-slides .owl-next {
-        left: 30px; } }
-    @media only screen and (max-width: 767px) {
-      .welcome-slides .owl-prev,
-      .welcome-slides .owl-next {
-        width: 40px;
-        left: 15px;
-        height: 40px;
-        font-size: 18px;
-        line-height: 44px; } }
-  .welcome-slides .owl-next {
-    left: auto;
-    right: 70px; }
-    @media only screen and (min-width: 768px) and (max-width: 991px) {
-      .welcome-slides .owl-next {
-        right: 30px; } }
-    @media only screen and (max-width: 767px) {
-      .welcome-slides .owl-next {
-        right: 15px; } }
 
 .single-welcome-slide {
   position: relative;

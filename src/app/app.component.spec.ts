@@ -1,3 +1,4 @@
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, RouterModule } from '@angular/router';
 import { AppComponent } from './app.component';
@@ -8,6 +9,7 @@ describe('AppComponent', () => {
       imports: [RouterModule],
       providers: [provideRouter([])],
       declarations: [AppComponent],
+      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   });
 
@@ -24,6 +26,12 @@ describe('AppComponent', () => {
     const skip: HTMLAnchorElement = fixture.nativeElement.querySelector('a.skip-link');
     expect(skip.getAttribute('href')).toBe('#main');
     expect(fixture.nativeElement.querySelector('main#main')).not.toBeNull();
+  });
+
+  it('全ページに「トップへ戻る」ボタンを置きます', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-back-to-top')).not.toBeNull();
   });
 
   it('外部リンクは新しいタブで安全に開きます', () => {

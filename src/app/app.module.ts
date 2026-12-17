@@ -15,6 +15,7 @@ import { ProjectComponent } from './project/project.component';
 import { GalleryItemComponent } from './gallery-item/gallery-item.component';
 import { JourneyPageComponent } from './journey-page/journey-page.component';
 import { SkillBadgesComponent } from './skill-badges/skill-badges.component';
+import { BackToTopComponent } from './back-to-top/back-to-top.component';
 
 @NgModule({
   declarations: [
@@ -30,7 +31,8 @@ import { SkillBadgesComponent } from './skill-badges/skill-badges.component';
     ProjectComponent,
     GalleryItemComponent,
     JourneyPageComponent,
-    SkillBadgesComponent
+    SkillBadgesComponent,
+    BackToTopComponent
   ],
   imports: [
     BrowserModule,

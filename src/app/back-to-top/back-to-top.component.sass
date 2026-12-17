@@ -1,0 +1,28 @@
+.back-to-top
+  position: fixed
+  right: 40px
+  bottom: 40px
+  z-index: 15962536
+  width: 40px
+  height: 40px
+  padding: 0
+  border: 0
+  border-radius: 50%
+  font-size: 20px
+  line-height: 40px
+  text-align: center
+  color: #fff
+  background-color: #fc6060
+  box-shadow: 0 2px 40px 8px rgba(15, 15, 15, 0.15)
+  // 隠れている間は Tab でフォーカスが入らないようにします。
+  visibility: hidden
+  opacity: 0
+  transition: opacity 200ms, visibility 200ms, background-color 500ms
+  &.visible
+    visibility: visible
+    opacity: 1
+  &:hover, &:focus
+    background-color: #000
+  @media only screen and (max-width: 767px)
+    right: 20px
+    bottom: 20px
