@@ -67,6 +67,19 @@ cwebp -q 90 -m 6 -sharp_yuv -metadata none -crop 448 0 1024 1280 -resize 960 120
 
 - `404.html` はトップ以外への直接アクセスで使われるので、preload を入れない。
 
+### イラストの全画面表示
+
+`/artworks` の画像は、`ImageViewerComponent` で全画面に表示する。縦横比を保って画面いっぱいに広げ、最大でその 4 倍まで拡大できる。
+
+| 操作 | 方法 |
+| --- | --- |
+| 拡大・縮小 | ホイール、トラックパッド、2 本指のピンチ、`+` `-` のボタンとキー |
+| 2.5 倍に拡大 / 元に戻す | ダブルタップ、ダブルクリック |
+| 画面に合わせる | 「Fit」ボタン、`0` キー |
+| 拡大中の移動 | ドラッグ、矢印キー |
+| 前後の画像へ移動 | 左右のボタン、拡大していないときの `←` `→` キー |
+| 閉じる | 閉じるボタン、`Esc` キー、画像の外側をタップ |
+
 ## アイコン
 
 - Font Awesome、devicon、ElegantIcons から、使うアイコンだけを抜き出したフォントを配信する。
@@ -79,7 +92,7 @@ docker run --rm -v "$PWD":/app ptf-dev npm run icons
 ## JavaScript
 
 - スクロール時のヘッダー背景と「トップへ戻る」ボタンは、Angular のコンポーネントで動かす。
-- jQuery は、画像の拡大表示 (`magnific-popup`) のためだけに使う。使うページで import する。
+- jQuery は、`/engineering` と `/journey` の画像の拡大表示 (`magnific-popup`) のためだけに使う。使うページで import する。
 - `angular.json` の `scripts` は使わない。全ページで読み込まれるため。
 
 ## 採点と移行の記録

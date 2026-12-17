@@ -1,0 +1,107 @@
+$accent: #fc6060
+
+.image-viewer
+  width: 100vw
+  height: 100vh
+  height: 100dvh
+  max-width: none
+  max-height: none
+  padding: 0
+  overflow: hidden
+  color: #fff
+  background: transparent
+  border: 0
+  // 画面のスクロールや拡大の代わりに、画像を操作します。
+  touch-action: none
+  // 画像を押したあともキー操作を受け取れるように、dialog 自体もフォーカスを持ちます。
+  outline: none
+  &::backdrop
+    background-color: rgba(0, 0, 0, 0.9)
+
+  button
+    display: flex
+    align-items: center
+    justify-content: center
+    min-width: 44px
+    height: 44px
+    padding: 0
+    line-height: 1
+    color: #fff
+    background-color: rgba(0, 0, 0, 0.6)
+    border: 0
+    border-radius: 50%
+    &:hover
+      background-color: #000
+    &:focus-visible
+      outline: 3px solid $accent
+      outline-offset: 2px
+    &[aria-disabled="true"]
+      cursor: default
+      opacity: 0.5
+
+.image-viewer__image
+  position: absolute
+  inset: 0
+  max-width: none
+  margin: auto
+  touch-action: none
+  user-select: none
+  visibility: hidden
+  &.ready
+    visibility: visible
+  &.zoomed
+    cursor: grab
+    &:active
+      cursor: grabbing
+
+.image-viewer .image-viewer__close
+  position: fixed
+  z-index: 1
+  top: max(8px, env(safe-area-inset-top))
+  right: max(8px, env(safe-area-inset-right))
+  font-size: 28px
+
+.image-viewer .image-viewer__move
+  position: fixed
+  z-index: 1
+  top: calc(50% - 22px)
+  font-size: 32px
+  &--previous
+    left: max(8px, env(safe-area-inset-left))
+  &--next
+    right: max(8px, env(safe-area-inset-right))
+
+.image-viewer__controls
+  position: fixed
+  z-index: 1
+  bottom: max(12px, env(safe-area-inset-bottom))
+  left: 50%
+  display: flex
+  gap: 4px
+  transform: translateX(-50%)
+
+.image-viewer .image-viewer__controls button
+  padding: 0 12px
+  border-radius: 8px
+
+.image-viewer__counter,
+.image-viewer__message
+  position: fixed
+  z-index: 1
+  margin: 0
+  color: #fff
+  pointer-events: none
+
+.image-viewer__counter
+  top: max(14px, env(safe-area-inset-top))
+  left: max(12px, env(safe-area-inset-left))
+  padding: 4px 10px
+  font-size: 14px
+  background-color: rgba(0, 0, 0, 0.6)
+  border-radius: 8px
+
+.image-viewer__message
+  top: 50%
+  left: 50%
+  width: max-content
+  transform: translate(-50%, -50%)

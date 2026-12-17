@@ -1,0 +1,44 @@
+<dialog #dialog
+        class="image-viewer"
+        tabindex="-1"
+        aria-label="Image viewer"
+        (close)="onClose()"
+        (click)="onClick()"
+        (keydown)="onKeydown($event)"
+        (wheel)="onWheel($event)"
+        (pointerdown)="onPointerDown($event)"
+        (pointermove)="onPointerMove($event)"
+        (pointerup)="onPointerEnd($event)"
+        (pointercancel)="onPointerEnd($event)"
+        (lostpointercapture)="onPointerEnd($event)"
+        (gesturestart)="onGestureStart($event)"
+        (gesturechange)="onGestureChange($event)">
+  <button type="button" class="image-viewer__close" aria-label="Close" (click)="close()">&times;</button>
+  @if (image) {
+    <img class="image-viewer__image"
+         [class.zoomed]="zoom.zoomed"
+         [class.ready]="status === 'loaded'"
+         [src]="image.src"
+         [alt]="image.alt"
+         [style.width.px]="zoom.fitSize.width"
+         [style.height.px]="zoom.fitSize.height"
+         [style.transform]="transform"
+         draggable="false"
+         (load)="onLoad($event)"
+         (error)="status = 'error'">
+    @if (status === 'loading') {
+      <p class="image-viewer__message" role="status">Loading…</p>
+    }
+    @if (status === 'error') {
+      <p class="image-viewer__message" role="alert">This image could not be loaded.</p>
+    }
+    <p class="image-viewer__counter" aria-live="polite">{{ index() + 1 }} / {{ images.length }}</p>
+    <button type="button" class="image-viewer__move image-viewer__move--previous" aria-label="Previous image" (click)="move(-1)">&lsaquo;</button>
+    <button type="button" class="image-viewer__move image-viewer__move--next" aria-label="Next image" (click)="move(1)">&rsaquo;</button>
+    <div class="image-viewer__controls">
+      <button type="button" aria-label="Zoom out" [attr.aria-disabled]="!zoom.zoomed" (click)="zoomOut()">&minus;</button>
+      <button type="button" aria-label="Fit to screen" [attr.aria-disabled]="!zoom.zoomed" (click)="zoom.reset()">Fit</button>
+      <button type="button" aria-label="Zoom in" [attr.aria-disabled]="status !== 'loaded' || !zoom.canZoomIn" (click)="zoomIn()">+</button>
+    </div>
+  }
+</dialog>

@@ -1,6 +1,8 @@
-import { AfterViewInit, Component } from '@angular/core';
-import $ from 'jquery';
-import 'magnific-popup';
+import { Component, ViewChild } from '@angular/core';
+
+import { ImageViewerComponent, ViewerImage } from '../image-viewer/image-viewer.component';
+
+const ARTWORK_COUNT = 56;
 
 @Component({
   selector: 'app-artworks-page',
@@ -8,28 +10,21 @@ import 'magnific-popup';
   styleUrls: ['./artworks-page.component.sass'],
   standalone: false
 })
-export class ArtworksPageComponent implements AfterViewInit {
+export class ArtworksPageComponent {
 
-  // The array that has the galleryItem number of elements.
-  galleryItemLength: Array<number> = [];
+  @ViewChild(ImageViewerComponent) private viewer: ImageViewerComponent;
 
-  constructor() {
-    // As ngFor variable, index will be used for values of 0 to n, fill can be used.
-    this.galleryItemLength = new Array(56).fill(null);
+  images: ViewerImage[] = Array.from({ length: ARTWORK_COUNT }, (_, i) => ({
+    src: `/assets/img/art-img/${i}.webp`,
+    alt: `Artwork ${i + 1}`,
+  }));
+
+  openViewer(event: MouseEvent, index: number) {
+    // 新しいタブやウィンドウで開く操作は、リンクとしての動作に任せます。
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    this.viewer.open(index, (event.target as Element).closest('a'));
   }
-
-  ngAfterViewInit() {
-
-    $('.portfolio-img').magnificPopup({
-      type: 'image',
-      gallery: {
-        enabled: true,
-        preload: [0, 2],
-        navigateByImgClick: true,
-        tPrev: 'Previous',
-        tNext: 'Next'
-      }
-    });
-  }
-
 }
