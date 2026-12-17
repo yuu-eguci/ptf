@@ -35,4 +35,10 @@ describe('AuthorAreaComponent', () => {
     const imgs: HTMLImageElement[] = Array.from(fixture.nativeElement.querySelectorAll('img'));
     imgs.forEach(img => expect(img.getAttribute('alt')).toBeTruthy());
   });
+
+  it('画像はすべて WebP を参照します', () => {
+    const imgs: HTMLImageElement[] = Array.from(fixture.nativeElement.querySelectorAll('img'));
+    expect(imgs.length).toBe(2);
+    imgs.forEach(img => expect(img.getAttribute('src')).toMatch(/^\/assets\/img\/.+\.webp$/));
+  });
 });

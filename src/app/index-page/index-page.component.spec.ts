@@ -23,4 +23,14 @@ describe('IndexPageComponent', () => {
     expect(items.length).toBe(3);
     items.forEach(item => expect(item.classList).toContain('col-lg-4'));
   });
+
+  it('ヒーローとカードの画像はすべて WebP を参照します', () => {
+    const root: HTMLElement = fixture.nativeElement;
+    const urls = [
+      ...Array.from(root.querySelectorAll('app-hero-area'), el => el.getAttribute('backgroundImagePath')),
+      ...Array.from(root.querySelectorAll('app-index-item'), el => el.getAttribute('thumbnailUrl')),
+    ];
+    expect(urls.length).toBe(4);
+    urls.forEach(url => expect(url).toMatch(/^\/assets\/img\/.+\.webp$/));
+  });
 });

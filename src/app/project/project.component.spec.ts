@@ -16,7 +16,7 @@ describe('ProjectComponent', () => {
     Object.assign(fixture.componentInstance, {
       projectTitle: 'shibafu',
       projectDescription: 'iOS app.',
-      thumbnailUrl: '/assets/img/proj-img/shibafu.jpg',
+      thumbnailUrl: '/assets/img/proj-img/shibafu.webp',
       tag1: 'ios',
       tag2: 'dropbox',
       url: 'https://github.com/yuu-eguci/shibafu',

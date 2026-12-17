@@ -39,6 +39,21 @@ docker run --rm -v "$PWD":/app ptf-dev npx ng build
 | `/artworks` | イラストや制作物のギャラリー |
 | `/journey` | 野宿旅の写真ギャラリー |
 
+## 画像
+
+- サイトの画像 (`src/assets/img`) は WebP で統一。追加するときも WebP に変換してから置く。
+- 写真やイラストは品質 90、ロゴや QR コードは可逆圧縮で変換する。
+
+```bash
+# 写真やイラスト
+cwebp -q 90 -m 6 -sharp_yuv -metadata none input.jpg -o output.webp
+
+# ロゴや QR コード
+cwebp -lossless -exact -z 9 -metadata none input.png -o output.webp
+```
+
+- favicon は `favicon.webp` を優先。 WebP の favicon に対応しないブラウザと `/favicon.ico` への直接アクセスのために、 `favicon.ico` も置く。
+
 ## 採点と移行の記録
 
 - 移行前 (commit `a842b7c`) の採点と脆弱性の集計は [docs/assessment-a842b7c.md](docs/assessment-a842b7c.md) にある。

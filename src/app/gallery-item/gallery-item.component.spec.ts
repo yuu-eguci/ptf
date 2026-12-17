@@ -13,7 +13,7 @@ describe('GalleryItemComponent', () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(GalleryItemComponent);
-    Object.assign(fixture.componentInstance, { imgUrl: '/assets/img/art-img/3.jpg', imgAlt: 'Artwork 4' });
+    Object.assign(fixture.componentInstance, { imgUrl: '/assets/img/art-img/3.webp', imgAlt: 'Artwork 4' });
     fixture.detectChanges();
   });
 
@@ -31,7 +31,7 @@ describe('GalleryItemComponent', () => {
 
   it('画像タイル全体が拡大表示リンクになり、読み上げ用のラベルを持ちます', () => {
     const link: HTMLAnchorElement = fixture.nativeElement.querySelector('a.portfolio-img');
-    expect(link.getAttribute('href')).toBe('/assets/img/art-img/3.jpg');
+    expect(link.getAttribute('href')).toBe('/assets/img/art-img/3.webp');
     expect(link.querySelector('img')).not.toBeNull();
     expect(link.getAttribute('aria-label')).toBe('Open Artwork 4');
   });

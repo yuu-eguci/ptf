@@ -1,6 +1,6 @@
 <app-header-area currentPage="artworks"></app-header-area>
 
-<app-breadcrumb currentPageTitle="Artworks" backgroundImagePath="/assets/img/bg-img/page-header-2.jpg"></app-breadcrumb>
+<app-breadcrumb currentPageTitle="Artworks" backgroundImagePath="/assets/img/bg-img/page-header-2.webp"></app-breadcrumb>
 
 <div class="mt-30">
   <div class="container">
@@ -34,7 +34,7 @@
     <div class="gallery-grid">
       @for (_ of galleryItemLength; track $index) {
         <div class="gallery-grid-item">
-          <app-gallery-item [imgAlt]="'Artwork ' + ($index + 1)" imgUrl="/assets/img/art-img/{{$index}}.jpg"></app-gallery-item>
+          <app-gallery-item [imgAlt]="'Artwork ' + ($index + 1)" imgUrl="/assets/img/art-img/{{$index}}.webp"></app-gallery-item>
         </div>
       }
     </div>
