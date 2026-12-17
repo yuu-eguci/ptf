@@ -29,4 +29,16 @@ describe('EngineeringPageComponent', () => {
     expect(links.length).toBe(3);
     links.forEach(a => expect(a.getAttribute('aria-label')).toBeTruthy());
   });
+
+  it('ページ内の画像はすべて WebP を参照します', () => {
+    const root: HTMLElement = fixture.nativeElement;
+    const urls = [
+      ...Array.from(root.querySelectorAll('img'), el => el.getAttribute('src')),
+      ...Array.from(root.querySelectorAll('a.portfolio-img'), el => el.getAttribute('href')),
+      ...Array.from(root.querySelectorAll('app-project'), el => el.getAttribute('thumbnailUrl')),
+      ...Array.from(root.querySelectorAll('app-breadcrumb'), el => el.getAttribute('backgroundImagePath')),
+    ];
+    expect(urls.length).toBe(30);
+    urls.forEach(url => expect(url).toMatch(/^\/assets\/img\/.+\.webp$/));
+  });
 });

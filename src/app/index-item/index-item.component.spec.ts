@@ -20,7 +20,7 @@ describe('IndexItemComponent', () => {
       contentTitle: 'Engineering',
       contentDescription: 'desc',
       contentUrl: 'engineering',
-      thumbnailUrl: '/assets/img/bg-img/index-item-1.jpg',
+      thumbnailUrl: '/assets/img/bg-img/index-item-1.webp',
     });
     fixture.detectChanges();
   });
