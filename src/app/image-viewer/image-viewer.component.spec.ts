@@ -81,6 +81,26 @@ describe('ImageViewerComponent', () => {
     expect(dialog.querySelector('.image-viewer__counter').textContent.trim()).toBe('2 / 3');
   });
 
+  it('リンクのクリックでは、移動を止めて開きます', () => {
+    trigger.innerHTML = '<img alt="">';
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    trigger.querySelector('img').addEventListener('click', e => fixture.componentInstance.openFromClick(e, 2));
+    trigger.querySelector('img').dispatchEvent(event);
+    fixture.detectChanges();
+    expect(event.defaultPrevented).toBe(true);
+    expect(image().getAttribute('src')).toBe('/3.webp');
+    click('Close');
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  it.each(['ctrlKey', 'metaKey', 'shiftKey', 'altKey'])('%s 付きのクリックは、リンクとしての動作に任せます', modifier => {
+    const event = new MouseEvent('click', { cancelable: true, [modifier]: true });
+    fixture.componentInstance.openFromClick(event, 0);
+    fixture.detectChanges();
+    expect(event.defaultPrevented).toBe(false);
+    expect(dialog.hasAttribute('open')).toBe(false);
+  });
+
   it('読み込み中と失敗を知らせ、ほかの画像へ移ると読み込み直します', () => {
     open(0);
     expect(dialog.querySelector('[role="status"]').textContent).toContain('Loading');

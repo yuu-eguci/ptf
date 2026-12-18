@@ -1,6 +1,6 @@
-import { AfterViewInit, Component } from '@angular/core';
-import $ from 'jquery';
-import 'magnific-popup';
+import { Component } from '@angular/core';
+
+import { ViewerImage } from '../image-viewer/image-viewer.component';
 import { Skill } from '../skill-badges/skill-badges.component';
 
 @Component({
@@ -9,7 +9,14 @@ import { Skill } from '../skill-badges/skill-badges.component';
   styleUrls: ['./engineering-page.component.sass'],
   standalone: false
 })
-export class EngineeringPageComponent implements AfterViewInit {
+export class EngineeringPageComponent {
+
+  // 拡大できる図です。テンプレートのリンクと同じ順番に並べます。
+  flowImages: ViewerImage[] = [
+    { src: '/assets/img/bg-img/my-flow-2.webp', alt: 'Conventional development flow' },
+    { src: '/assets/img/bg-img/my-flow-1.webp', alt: 'New development flow' },
+    { src: '/assets/img/bg-img/i-am-in-charge-of-these-areas.webp', alt: 'The areas I am in charge of' },
+  ];
 
   skillSetFramework: Skill[] = [
     {
@@ -151,20 +158,4 @@ export class EngineeringPageComponent implements AfterViewInit {
       backgroundColor: '#c30068',
     },
   ];
-
-
-  ngAfterViewInit() {
-
-    $('.portfolio-img').magnificPopup({
-      type: 'image',
-      gallery: {
-        enabled: true,
-        preload: [0, 2],
-        navigateByImgClick: true,
-        tPrev: 'Previous',
-        tNext: 'Next'
-      }
-    });
-  }
-
 }

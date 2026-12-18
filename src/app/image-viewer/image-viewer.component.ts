@@ -57,6 +57,15 @@ export class ImageViewerComponent {
     this.dialog.nativeElement.showModal();
   }
 
+  // 画像へのリンクのクリックで開きます。新しいタブやウィンドウで開く操作は、リンクとしての動作に任せます。
+  openFromClick(event: MouseEvent, index: number) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    this.open(index, (event.target as Element).closest('a'));
+  }
+
   close() {
     this.dialog.nativeElement.close();
   }

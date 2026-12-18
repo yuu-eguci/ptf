@@ -34,7 +34,7 @@
     <div class="gallery-grid">
       @for (image of images; track image.src) {
         <div class="gallery-grid-item">
-          <app-gallery-item [imgAlt]="image.alt" [imgUrl]="image.src" (click)="openViewer($event, $index)"></app-gallery-item>
+          <app-gallery-item [imgAlt]="image.alt" [imgUrl]="image.src" (click)="viewer.openFromClick($event, $index)"></app-gallery-item>
         </div>
       }
     </div>
@@ -43,4 +43,4 @@
 
 <app-author-area></app-author-area>
 
-<app-image-viewer [images]="images"></app-image-viewer>
+<app-image-viewer #viewer [images]="images"></app-image-viewer>
