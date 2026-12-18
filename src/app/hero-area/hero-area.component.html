@@ -1,30 +1,31 @@
-<section class="hero-area">
-  <div class="welcome-slides">
-    <div class="single-welcome-slide bg-img bg-overlay"
-         [style.--hero-image]="'url(' + backgroundImagePath + ')'"
-         [style.--hero-image-mobile]="'url(' + mobileBackgroundImagePath + ')'">
-      <div class="container h-100">
-        <div class="row h-100 align-items-center">
-          <div class="col-12 col-lg-8 col-xl-6">
-            <div class="welcome-text">
-              <h1>
-                I'm<br>Flexible
-              </h1>
-              <p>
-                I'm Yuu Eguci, a full stack web developer from Japan.
-                I make things with joy and enjoy creating them together with my team.
-                This portfolio shows examples of that work.
-              </p>
-              <div class="hero-btn-group">
-                <a class="hero-mail-contact" href="mailto:yuu.eguci@gmail.com">
-                  <i class="fas fa-envelope" aria-hidden="true"></i>
-                  yuu.eguci@gmail.com
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+<div class="hero-area" appParallax>
+  <div class="hero-area__text" data-depth="0.35">
+    <h1 class="display-title display-title--hero" id="intro-title">
+      <span class="reveal">I'm</span><br><span class="reveal">Flexible</span>
+    </h1>
+    <span class="ink-lines reveal" aria-hidden="true"><span></span><span></span></span>
+    <p class="lead">
+      <span class="reveal">
+        I'm Yuu Eguci, a full stack web developer from Japan.
+        I make things with joy and enjoy creating them together with my team.
+        This portfolio shows examples of that work.
+      </span>
+    </p>
+    <p class="reveal">
+      <a class="button" href="mailto:yuu.eguci@gmail.com">
+        <i class="fas fa-envelope" aria-hidden="true"></i>
+        yuu.eguci@gmail.com
+      </a>
+    </p>
+  </div>
+  <div class="hero-area__visual">
+    <span class="hero-area__paper" aria-hidden="true" data-depth="0.45"></span>
+    <div class="frame reveal-frame" data-depth="0.9">
+      <div class="hero-area__image"
+           [style.--hero-image]="'url(' + backgroundImagePath + ')'"
+           [style.--hero-image-mobile]="'url(' + mobileBackgroundImagePath + ')'"></div>
+      <span class="frame__cover" aria-hidden="true"></span>
+      <span class="frame__cover frame__cover--second" aria-hidden="true"></span>
     </div>
   </div>
-</section>
+</div>

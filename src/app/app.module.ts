@@ -17,6 +17,7 @@ import { JourneyPageComponent } from './journey-page/journey-page.component';
 import { SkillBadgesComponent } from './skill-badges/skill-badges.component';
 import { ImageViewerComponent } from './image-viewer/image-viewer.component';
 import { BackToTopComponent } from './back-to-top/back-to-top.component';
+import { ParallaxDirective } from './motion/parallax.directive';
 
 @NgModule({
   declarations: [
@@ -34,7 +35,8 @@ import { BackToTopComponent } from './back-to-top/back-to-top.component';
     JourneyPageComponent,
     SkillBadgesComponent,
     BackToTopComponent,
-    ImageViewerComponent
+    ImageViewerComponent,
+    ParallaxDirective
   ],
   imports: [
     BrowserModule,

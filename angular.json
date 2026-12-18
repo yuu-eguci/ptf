@@ -28,7 +28,7 @@
               "src/assets"
             ],
             "styles": [
-              "src/assets/css/alime.css",
+              "src/assets/icons/icons.css",
               "src/styles.sass"
             ],
             "budgets": [

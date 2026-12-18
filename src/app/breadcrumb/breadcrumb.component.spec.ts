@@ -1,31 +1,49 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { provideRouter, RouterModule } from '@angular/router';
 
 import { BreadcrumbComponent } from './breadcrumb.component';
 
 describe('BreadcrumbComponent', () => {
   let fixture: ComponentFixture<BreadcrumbComponent>;
+  let root: HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [RouterModule],
       providers: [provideRouter([])],
       declarations: [BreadcrumbComponent],
+      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(BreadcrumbComponent);
     fixture.componentInstance.currentPageTitle = 'Artworks';
+    fixture.componentInstance.backgroundImagePath = '/assets/img/bg-img/page-header-2.webp';
     fixture.detectChanges();
+    root = fixture.nativeElement;
   });
 
   it('ページ見出しを h1 で出します', () => {
-    expect(fixture.nativeElement.querySelector('h1').textContent).toContain('Artworks');
+    expect(root.querySelector('h1').textContent).toContain('Artworks');
   });
 
-  it('Index へ戻るリンクは href を持ちます', () => {
-    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('.breadcrumb a');
+  it('Index へ戻るリンクは href を持ち、現在地を aria-current で示します', () => {
+    const link: HTMLAnchorElement = root.querySelector('.breadcrumb a');
     expect(link.getAttribute('href')).toBe('/');
+    expect(root.querySelector('.breadcrumb [aria-current="page"]').textContent).toContain('Artworks');
+  });
+
+  it('先頭の画像は装飾として出し、最初の画面なので遅延読み込みしません', () => {
+    const img: HTMLImageElement = root.querySelector('img');
+    expect(img.getAttribute('src')).toBe('/assets/img/bg-img/page-header-2.webp');
+    expect(img.getAttribute('alt')).toBe('');
+    expect(img.getAttribute('loading')).toBeNull();
+  });
+
+  it('カーソルに合わせて動かす層を持ちます', () => {
+    expect(root.querySelector('[appParallax]')).not.toBeNull();
+    expect(root.querySelectorAll('[data-depth]').length).toBeGreaterThan(1);
   });
 });

@@ -1,5 +1,3 @@
-$accent: #fc6060
-
 .image-viewer
   width: 100vw
   height: 100vh
@@ -33,7 +31,8 @@ $accent: #fc6060
     &:hover
       background-color: #000
     &:focus-visible
-      outline: 3px solid $accent
+      // 暗い背景の上でも見えるよう、紙の色で囲みます。
+      outline: 3px solid var(--color-bg)
       outline-offset: 2px
     &[aria-disabled="true"]
       cursor: default

@@ -1,7 +1,4 @@
-import { Component, HostListener, Input, OnInit } from '@angular/core';
-
-// classy-nav の breakpoint と同じ値です。これ以下の幅でハンバーガーメニューになります。
-const BREAKPOINT = 991;
+import { Component, ElementRef, HostListener, Input, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'app-header-area',
@@ -9,48 +6,40 @@ const BREAKPOINT = 991;
   styleUrls: ['./header-area.component.sass'],
   standalone: false
 })
-export class HeaderAreaComponent implements OnInit {
+export class HeaderAreaComponent {
 
   @Input() currentPage = '';
+  @ViewChild('menu', { static: true }) private menu: ElementRef<HTMLDialogElement>;
 
   navItems = [
-    { page: 'index', path: '/', label: 'Index', icon: 'fas fa-home' },
-    { page: 'engineering', path: '/engineering', label: 'Engineering', icon: 'fas fa-code' },
-    { page: 'artworks', path: '/artworks', label: 'Artworks', icon: 'fas fa-palette' },
-    { page: 'journey', path: '/journey', label: 'Journey', icon: 'fas fa-motorcycle' },
+    { page: 'index', path: '/', label: 'Index' },
+    { page: 'engineering', path: '/engineering', label: 'Engineering' },
+    { page: 'artworks', path: '/artworks', label: 'Artworks' },
+    { page: 'journey', path: '/journey', label: 'Journey' },
   ];
 
   menuOpen = false;
-  isMobile = false;
   scrolled = false;
 
-  ngOnInit() {
-    this.onResize();
-  }
-
-  toggleMenu() {
-    this.menuOpen = !this.menuOpen;
+  // メニューは全画面の dialog で開きます。開いている間は背後を操作できず、Esc キーで閉じられます。
+  openMenu() {
+    this.menu.nativeElement.showModal();
+    this.menuOpen = true;
   }
 
   closeMenu() {
-    this.menuOpen = false;
+    if (this.menuOpen) {
+      this.menu.nativeElement.close();
+    }
   }
 
-  @HostListener('window:resize')
-  onResize() {
-    this.isMobile = window.innerWidth <= BREAKPOINT;
-    if (!this.isMobile) {
-      this.menuOpen = false;
-    }
+  // Esc キーで閉じたときも、ここで閉じた状態に戻します。
+  onMenuClose() {
+    this.menuOpen = false;
   }
 
   @HostListener('window:scroll')
   onScroll() {
     this.scrolled = window.scrollY > 0;
-  }
-
-  @HostListener('document:keydown.escape')
-  onEscape() {
-    this.closeMenu();
   }
 }

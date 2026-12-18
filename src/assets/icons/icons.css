@@ -22,12 +22,7 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-.fa-chevron-right::before { content: "\f054"; }
-.fa-code::before { content: "\f121"; }
 .fa-envelope::before { content: "\f0e0"; }
-.fa-home::before { content: "\f015"; }
-.fa-motorcycle::before { content: "\f21c"; }
-.fa-palette::before { content: "\f53f"; }
 .fa-pen-nib::before { content: "\f5ad"; }
 .fa-qrcode::before { content: "\f029"; }
 .fa-server::before { content: "\f233"; }

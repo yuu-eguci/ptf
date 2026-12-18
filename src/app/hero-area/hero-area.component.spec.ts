@@ -22,8 +22,12 @@ describe('HeroAreaComponent', () => {
     expect(fixture.nativeElement.querySelector('h1').textContent).toContain('Flexible');
   });
 
+  it('カーソルに合わせて動かす層を持ちます', () => {
+    expect(fixture.nativeElement.querySelectorAll('[data-depth]').length).toBeGreaterThan(1);
+  });
+
   it('広い画面用とモバイル用の背景画像を CSS に渡します', () => {
-    const slide: HTMLElement = fixture.nativeElement.querySelector('.single-welcome-slide');
+    const slide: HTMLElement = fixture.nativeElement.querySelector('.hero-area__image');
     expect(slide.style.getPropertyValue('--hero-image')).toBe('url(/desktop.webp)');
     expect(slide.style.getPropertyValue('--hero-image-mobile')).toBe('url(/mobile.webp)');
     expect(slide.style.backgroundImage).toBe('');

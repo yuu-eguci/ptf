@@ -1,23 +1,73 @@
-/* You can add global styles to this file, and also import other style files */
+// 全ページで使うスタイルです。色は下のデザイントークンから使い、直接書かないでください。
 
-.post-meta
-  color: #FFF
-  font-size: 13px
-
-.blog-details-text ul
-  font-size: 18px
-  line-height: 1.9
-  color: #636363
-  font-weight: 400
-  margin-left: 20px
-  li
-    list-style-type: disc
 // ---------------------------------------------------------------
-// Accessibility
+// デザイントークン
 // ---------------------------------------------------------------
 
-$accent: #fc6060
-$ink: #1f1f24
+\:root
+  // 生成りの紙と青インクの配色です。
+  --color-bg: #F4EEE2
+  --color-surface: #E9E0CF
+  --color-text: #232530
+  --color-accent: #2F4A9E
+  --color-accent-2: #9C3F28
+  --color-on-accent: #FFFFFF
+
+  --font: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1)
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1)
+  --gutter: clamp(20px, 5vw, 72px)
+  --header-height: 88px
+  --shadow-frame: 0 48px 90px -40px rgba(35, 37, 48, 0.55)
+  --display-size: clamp(44px, min(8.4vw, 15svh), 128px)
+  @media (max-width: 900px)
+    --header-height: 68px
+
+// ---------------------------------------------------------------
+// 基本
+// ---------------------------------------------------------------
+
+*, *::before, *::after
+  box-sizing: border-box
+
+html
+  color: var(--color-text)
+  background-color: var(--color-bg)
+  -webkit-text-size-adjust: 100%
+
+body
+  margin: 0
+  font-family: var(--font)
+  font-size: 16px
+  line-height: 1.7
+  text-rendering: optimizeLegibility
+  -webkit-font-smoothing: antialiased
+
+h1, h2, h3, p, ul, ol
+  margin: 0
+
+h1, h2, h3
+  font-weight: 600
+  line-height: 1.2
+
+img
+  display: block
+  max-width: 100%
+  height: auto
+
+a
+  color: var(--color-accent)
+  text-decoration: none
+  transition: color 300ms, background-color 300ms, transform 300ms var(--ease-out), box-shadow 300ms
+
+button
+  font: inherit
+  color: inherit
+  cursor: pointer
+
+// ---------------------------------------------------------------
+// アクセシビリティ
+// ---------------------------------------------------------------
 
 .skip-link
   position: absolute
@@ -25,19 +75,24 @@ $ink: #1f1f24
   left: 16px
   z-index: 10000
   padding: 10px 16px
-  color: #fff
-  background: $ink
+  color: var(--color-on-accent)
+  background: var(--color-text)
   border-radius: 0 0 4px 4px
   &:focus
     top: 0
-    color: #fff
 
-main:focus
+// ページを描く前にフッターが画面に出て、描いた後に下へ飛ぶ (レイアウトのずれ) のを防ぎます。
+main
+  display: block
+  min-height: 100svh
+
+main:focus,
+.section:focus
   outline: none
 
 a:focus-visible,
 button:focus-visible
-  outline: 3px solid $accent
+  outline: 3px solid var(--color-accent)
   outline-offset: 3px
 
 @media (prefers-reduced-motion: reduce)
@@ -47,241 +102,575 @@ button:focus-visible
     scroll-behavior: auto !important
 
 // ---------------------------------------------------------------
-// Header
+// 共通の部品
 // ---------------------------------------------------------------
 
-.classy-nav-container .classy-navbar .nav-brand
-  display: flex
-  align-items: center
-  max-width: none
-  color: #fff
-  font-size: 18px
+// 大きな見出しです。写真に重なっても読めるよう、紙の色でふちどります。
+.display-title
+  font-size: var(--display-size)
   font-weight: 600
-  letter-spacing: 0.02em
-  &:hover, &:focus
-    color: $accent
+  line-height: 1.02
+  letter-spacing: 0.04em
+  text-shadow: 0 0 18px rgba(244, 238, 226, 0.9), 0 0 4px rgba(244, 238, 226, 0.9)
 
-.classy-navbar-toggler
-  padding: 8px
-  background: transparent
-  border: 0
-
-// 閉じている画面外メニューへ Tab でフォーカスが入らないようにします。
-.breakpoint-on .classy-menu:not(.menu-on)
-  visibility: hidden
-  transition: left 500ms, visibility 0s 500ms
-
-.classy-navbar-toggler .navbarToggler span
-  background-color: #fff
-
-// ---------------------------------------------------------------
-// Typography
-// ---------------------------------------------------------------
-
-body
-  color: #3c3c44
-  text-rendering: optimizeLegibility
-  -webkit-font-smoothing: antialiased
-
-.blog-details-text
-  max-width: 760px
-  margin: 0 auto
-
-.blog-details-text p,
-.blog-details-text ul
-  font-size: 17px
-  line-height: 1.85
-  color: #4a4a52
-
-.blog-details-text .skill-heading
-  margin: 28px 0 12px
-  font-size: 13px
-  font-weight: 600
-  letter-spacing: 0.12em
-  text-transform: uppercase
-  color: #8a8a94
-
-.single-welcome-slide .welcome-text h1
-  font-weight: 700
-  font-size: 82px
-  line-height: 1.05
+// 見出しの下の、ずらして重ねた 2 本の線です。
+.ink-lines
   display: block
-  margin-bottom: 24px
-  background: linear-gradient(#ff9696, #ffe89e)
-  -webkit-background-clip: text
-  background-clip: text
-  -webkit-text-fill-color: transparent
-  @media only screen and (max-width: 767px)
-    font-size: 52px
+  width: fit-content
+  // 後に書いた .reveal の inline-block に負けないようにします。
+  &.reveal
+    display: block
+  margin: clamp(16px, 2.4svh, 28px) 0 clamp(18px, 3svh, 32px)
+  span
+    display: block
+    width: clamp(44px, 6vw, 88px)
+    height: 4px
+    border-radius: 4px
+    background-color: var(--color-accent)
+    & + span
+      margin: 12px 0 0 clamp(26px, 3.6vw, 54px)
+      background-color: var(--color-accent-2)
 
-.single-welcome-slide .welcome-text p
+.lead
   max-width: 34em
-  font-size: 17px
+  margin-bottom: clamp(18px, 3svh, 32px)
+  font-size: clamp(15px, 1.3vw, 19px)
   line-height: 1.8
-  margin-bottom: 32px
+  letter-spacing: 0.02em
 
-.single-welcome-slide .welcome-text .hero-mail-contact
+.button
   display: inline-flex
   align-items: center
   gap: 10px
-  padding: 12px 22px
-  font-style: normal
-  font-weight: 500
-  text-decoration: none
-  color: #fff
-  border: 1px solid rgba(255, 255, 255, 0.7)
+  padding: 14px 30px
+  font-weight: 600
+  letter-spacing: 0.06em
+  color: var(--color-on-accent)
+  background-color: var(--color-accent)
   border-radius: 999px
-  transition: background-color 200ms, color 200ms
-  &:hover, &:focus
-    color: $ink
-    background-color: #fff
+  box-shadow: 0 12px 24px -12px rgba(47, 74, 158, 0.7)
+  &:hover
+    color: var(--color-on-accent)
+    transform: translateY(-3px)
+    box-shadow: 0 18px 28px -14px rgba(47, 74, 158, 0.8)
 
-.breadcrumb-area .page-title
-  font-size: 48px
-  @media only screen and (max-width: 767px)
-    font-size: 34px
-
-// ---------------------------------------------------------------
-// Cards (index / projects)
-// ---------------------------------------------------------------
-
-.index-cards
-  margin: 40px 0 0
-
-a.single-post-area
-  display: block
-  margin-bottom: 30px
+// 画像の枠です。中の 2 枚の幕は、登場の動きで横へ抜けます。
+.frame
+  position: relative
   overflow: hidden
-  border-radius: 6px
-  box-shadow: 0 10px 30px rgba(20, 20, 30, 0.12)
-  &::after
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.75) 100%)
-  .post-thumbnail img
-    display: block
-    height: auto
-    aspect-ratio: 800 / 530
+  background-color: var(--color-surface)
+  box-shadow: var(--shadow-frame)
+  img
+    width: 100%
+    height: 100%
     object-fit: cover
-  &:hover .post-thumbnail img,
-  &:focus .post-thumbnail img
-    transform: scale(1.06)
-  .post-content
-    left: 24px
-    right: 24px
-    bottom: 22px
-    .post-title
-      font-size: 26px
-      line-height: 1.25
-      margin-bottom: 6px
-    .post-meta
-      display: block
-      font-size: 14px
-      line-height: 1.6
-      color: rgba(255, 255, 255, 0.9)
-  &:hover .post-title,
-  &:focus .post-title
-    color: $accent
-  .post-tags
-    position: absolute
-    top: 16px
-    right: 16px
-    z-index: 20
-    display: flex
-    gap: 6px
-    .post-category
-      position: static
-      text-transform: none
+
+.frame__cover
+  position: absolute
+  inset: 0
+  background-color: var(--color-accent)
+  transform: translateX(101%)
+  &--second
+    background-color: var(--color-accent-2)
+
+// カーソルに合わせて ParallaxDirective がずらす層です。
+[data-depth]
+  translate: var(--parallax-x, 0px) var(--parallax-y, 0px)
+
+.reveal
+  display: inline-block
 
 // ---------------------------------------------------------------
-// Author
+// ヘッダーとメニュー
 // ---------------------------------------------------------------
 
-.author-cards
+.site-header,
+.site-menu__bar
   display: flex
-  flex-wrap: wrap
+  align-items: center
+  justify-content: space-between
+  height: var(--header-height)
+  padding: 0 var(--gutter)
+
+.site-header
+  position: fixed
+  top: 0
+  left: 0
+  right: 0
+  z-index: 100
+  transition: background-color 300ms, box-shadow 300ms
+  &.is-scrolled
+    background-color: rgba(244, 238, 226, 0.92)
+    box-shadow: 0 1px 0 rgba(35, 37, 48, 0.08)
+
+.brand
+  font-size: clamp(17px, 1.6vw, 22px)
+  font-weight: 600
+  letter-spacing: 0.08em
+  color: var(--color-text)
+  &:hover
+    color: var(--color-accent)
+
+.menu-toggle,
+.menu-close
+  display: flex
+  align-items: center
   justify-content: center
-  align-items: flex-start
-  gap: 30px
-  margin-bottom: 40px
-  .team-content-area,
-  .why-choose-us-content
-    width: 260px
-    margin: 0
-  .why-choose-us-content
-    margin-top: 30px
-  .member-social-info
+  width: 56px
+  height: 44px
+  margin-right: -6px
+  padding: 0
+  background: transparent
+  border: 0
+
+// 2 本線のメニューアイコンです。閉じるボタンでは X にします。
+.menu-icon
+  position: relative
+  display: block
+  width: 44px
+  height: 16px
+  &::before, &::after
+    content: ""
+    position: absolute
+    right: 0
+    width: 100%
+    height: 3px
+    border-radius: 3px
+    background-color: currentColor
+    transition: transform 400ms var(--ease-in-out), width 400ms var(--ease-in-out)
+  &::before
+    top: 0
+  &::after
+    bottom: 0
+    width: 70%
+  &--close::before
+    top: calc(50% - 1.5px)
+    transform: rotate(30deg)
+  &--close::after
+    bottom: calc(50% - 1.5px)
+    width: 100%
+    transform: rotate(-30deg)
+
+.menu-toggle:hover .menu-icon::after
+  width: 100%
+
+.site-menu
+  width: 100%
+  max-width: none
+  height: 100%
+  max-height: none
+  margin: 0
+  padding: 0
+  color: var(--color-on-accent)
+  background-color: var(--color-accent)
+  border: 0
+  &::backdrop
+    background: transparent
+  &[open]
     display: flex
-    justify-content: center
-    gap: 4px
-  .member-social-info a
-    margin: 0
-    display: inline-flex
+    flex-direction: column
+    animation: menu-in 600ms var(--ease-in-out)
+  .brand,
+  .menu-close
+    color: var(--color-on-accent)
+  a:focus-visible,
+  button:focus-visible
+    outline-color: var(--color-on-accent)
+  nav
+    flex: 1
+    display: flex
     align-items: center
     justify-content: center
-    width: 40px
-    height: 40px
-    font-size: 18px
-  .qr
-    width: 120px
-    height: 120px
-    image-rendering: pixelated
+    padding: 0 var(--gutter) var(--header-height)
+  ul
+    padding: 0
+    list-style: none
+    text-align: center
+  li
+    overflow: hidden
+    padding: 0.06em 0.2em
+  nav a
+    position: relative
+    display: inline-block
+    font-size: clamp(40px, min(8vw, 12svh), 112px)
+    font-weight: 600
+    line-height: 1.15
+    letter-spacing: 0.08em
+    color: var(--color-on-accent)
+  // 各項目は下からせり上がります。
+  &[open] li .site-menu__label
+    display: inline-block
+    animation: rise 700ms var(--ease-out) both
+  &[open] li:nth-child(2) .site-menu__label
+    animation-delay: 60ms
+  &[open] li:nth-child(3) .site-menu__label
+    animation-delay: 120ms
+  &[open] li:nth-child(4) .site-menu__label
+    animation-delay: 180ms
+  // 指したときと現在のページに、朱の線を引きます。
+  nav a::after
+    content: ""
+    position: absolute
+    left: 0
+    bottom: 0.08em
+    width: 100%
+    height: 0.08em
+    background-color: var(--color-accent-2)
+    transform: scaleX(0)
+    transform-origin: left
+    transition: transform 400ms var(--ease-in-out)
+  nav a:hover::after,
+  nav a:focus-visible::after,
+  nav a[aria-current="page"]::after
+    transform: scaleX(1)
+
+// メニューやギャラリーの全画面表示を開いている間は、背後のページをスクロールさせません。
+html:has(dialog[open])
+  overflow: hidden
 
 // ---------------------------------------------------------------
-// Footer
+// トップ: 全画面のセクション
 // ---------------------------------------------------------------
 
-.footer-area
-  border-top: 1px solid #ececf0
-  .footer-content
-    gap: 8px 24px
-    padding: 28px 0
-  .copywrite-text
-    font-size: 14px
-    color: #6a6a72
+.section
+  position: relative
+  display: flex
+  align-items: center
+  min-height: 100vh
+  min-height: 100svh
+  padding: calc(var(--header-height) + 16px) var(--gutter) 56px calc(var(--gutter) + 40px)
+  overflow: clip
+  @media (max-width: 900px)
+    align-items: flex-start
+    padding: calc(var(--header-height) + 8px) var(--gutter) 48px
+
+.section-nav
+  position: fixed
+  top: 50%
+  left: 20px
+  z-index: 90
+  transform: translateY(-50%)
+  ul
+    padding: 0
+    list-style: none
+  a
+    display: flex
+    align-items: center
+    gap: 12px
+    height: 32px
+    &::before
+      content: ""
+      width: 22px
+      height: 3px
+      border-radius: 3px
+      background-color: var(--color-text)
+      opacity: 0.45
+      transition: width 400ms var(--ease-in-out), opacity 400ms, background-color 400ms
+    &:hover::before,
+    &:focus-visible::before
+      opacity: 1
+    &[aria-current]::before
+      width: 40px
+      opacity: 1
+      background-color: var(--color-accent)
+  // ラベルは指したときとフォーカスしたときだけ見せます。
+  .section-nav__label
+    font-size: 13px
+    font-weight: 500
+    letter-spacing: 0.08em
+    white-space: nowrap
+    color: var(--color-text)
+    opacity: 0
+    transform: translateX(-8px)
+    transition: opacity 300ms, transform 300ms var(--ease-out)
+  a:hover .section-nav__label,
+  a:focus-visible .section-nav__label
+    opacity: 1
+    transform: none
+  @media (max-width: 900px)
+    left: auto
+    right: 4px
     a
-      color: $accent
+      justify-content: flex-end
+      width: 28px
+      height: 26px
+      &::before
+        order: 1
+        width: 14px
+      &[aria-current]::before
+        width: 24px
+    .section-nav__label
+      display: none
+
+// 登場の動きです。セクションが画面の中央に来る (is-seen) までは、文字と画像を隠しておきます。
+// JavaScript が動かないときや、動きを減らす設定のときは、最初から表示します。
+@media (prefers-reduced-motion: no-preference)
+  .sections.is-ready .section
+    .reveal,
+    .reveal-card
+      transition: transform 900ms var(--ease-in-out), opacity 900ms var(--ease-out)
+    .display-title .reveal:nth-of-type(2)
+      transition-delay: 80ms
+    .ink-lines
+      transition-delay: 160ms
+    .lead .reveal
+      transition-delay: 240ms
+    p.reveal
+      transition-delay: 320ms
+    .reveal-card + .reveal-card
+      transition-delay: 120ms
+    .frame
+      transition: transform 1400ms var(--ease-out)
+    .frame__cover
+      transition: transform 1100ms var(--ease-in-out) 250ms
+    .frame__cover--second
+      transition-duration: 900ms
+    .index-item__number span
+      transition: transform 1000ms var(--ease-in-out) 500ms
+
+  .sections.is-ready .section:not(.is-seen)
+    .reveal
+      transform: translateX(calc(-100% - 24px))
+    .reveal-card
+      opacity: 0
+      transform: translateY(32px)
+    .frame
+      transform: scale(0.88) translateX(8%)
+    .frame__cover
+      transform: none
+      transition: none
+    .index-item__number span
+      transform: translateY(105%)
+      transition: none
+
+// 文字は左の枠の外から入ってくるので、左の枠の外を見せないようにします。
+.hero-area__text,
+.index-item__text,
+.page-top__text,
+.author__heading
+  position: relative
+  z-index: 2
+  padding: 8px
+  // 左の端だけを切り、右へはみ出して画像に重なる見出しは見せます。
+  clip-path: inset(-100vh -100vw -100vh 0)
+
+// トップで表示中のセクションの画像は、詳細ページ先頭の画像へつながります。
+.section.is-active .frame,
+.page-top .frame
+  view-transition-name: page-image
+
+::view-transition-group(page-image)
+  animation-duration: 700ms
+  animation-timing-function: var(--ease-in-out)
 
 // ---------------------------------------------------------------
-// Gallery
+// 詳細ページ
 // ---------------------------------------------------------------
+
+.content-section
+  display: grid
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr)
+  gap: 32px clamp(32px, 5vw, 80px)
+  max-width: 1240px
+  margin: 0 auto
+  padding: clamp(72px, 10vw, 144px) var(--gutter) 0
+  @media (max-width: 900px)
+    grid-template-columns: minmax(0, 1fr)
+    gap: 24px
+  &--wide
+    grid-template-columns: minmax(0, 1fr)
+
+.section-title
+  font-size: clamp(26px, 3vw, 40px)
+  letter-spacing: 0.05em
+  // 見出しの下にも、トップと同じ 2 本の線を引きます。
+  &::after
+    content: ""
+    display: block
+    width: 56px
+    height: 3px
+    margin-top: 18px
+    border-radius: 3px
+    background-color: var(--color-accent)
+    box-shadow: 28px 10px 0 var(--color-accent-2)
+
+.prose
+  max-width: 760px
+  font-size: 17px
+  line-height: 1.85
+  > * + *
+    margin-top: 1.1em
+  ul
+    padding-left: 1.3em
+    list-style: disc
+  .skill-heading
+    margin-top: 28px
+    font-size: 13px
+    letter-spacing: 0.14em
+    text-transform: uppercase
+    color: var(--color-accent-2)
+    & + *
+      margin-top: 12px
+  .skill-heading:first-child
+    margin-top: 0
+
+.photo-row
+  display: grid
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  gap: 12px
+  img
+    width: 100%
+    aspect-ratio: 350 / 260
+    object-fit: cover
+  @media (max-width: 575px)
+    grid-template-columns: minmax(0, 1fr)
+
+.figure-grid
+  grid-column: 1 / -1
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: 24px
+  max-width: 1000px
+  width: 100%
+  margin: 16px auto 0
+  &__wide
+    grid-column: 1 / -1
+  @media (max-width: 767px)
+    grid-template-columns: minmax(0, 1fr)
+
+.card-grid
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr))
+  gap: 28px
+
+.card
+  display: flex
+  flex-direction: column
+  height: 100%
+  overflow: hidden
+  color: var(--color-text)
+  background-color: var(--color-surface)
+  border-radius: 4px
+  &:hover
+    color: var(--color-text)
+    transform: translateY(-6px)
+    box-shadow: var(--shadow-frame)
+  &__image
+    overflow: hidden
+    img
+      width: 100%
+      aspect-ratio: 800 / 530
+      object-fit: cover
+      transition: transform 600ms var(--ease-out)
+  &:hover &__image img,
+  &:focus-visible &__image img
+    transform: scale(1.05)
+  &__body
+    display: flex
+    flex-direction: column
+    gap: 8px
+    padding: 20px 22px 24px
+  &__tags
+    display: flex
+    flex-wrap: wrap
+    gap: 6px
+  &__title
+    font-size: 20px
+  &:hover &__title
+    color: var(--color-accent)
+  &__text
+    font-size: 15px
+    line-height: 1.7
+
+.tag
+  padding: 2px 10px
+  font-size: 12px
+  font-weight: 500
+  letter-spacing: 0.04em
+  color: var(--color-accent)
+  background-color: var(--color-bg)
+  border-radius: 999px
 
 // 高さの違う画像を CSS だけで石積み状に並べます。
 .gallery-grid
+  max-width: 1600px
+  margin: 0 auto
+  padding: clamp(48px, 6vw, 80px) var(--gutter) 0
   columns: 4 240px
   column-gap: 20px
   .gallery-grid-item
     break-inside: avoid
     margin-bottom: 20px
 
-a.single-portfolio-content
+.portfolio-img
+  position: relative
   display: block
-  border-radius: 4px
-  img
-    display: block
-    height: auto
-  .zoom-icon
-    position: absolute
-    top: 50%
-    left: 50%
-    width: 52px
-    height: 52px
-    margin: -26px 0 0 -26px
-    border-radius: 50%
-    background-color: $accent
-    color: #fff
-    font-size: 30px
-    line-height: 52px
-    text-align: center
-  &:focus-visible .hover-content
-    opacity: 1
-    visibility: visible
-
-// 全画面表示の間は、背後のページをスクロールさせません。
-html:has(.image-viewer[open])
   overflow: hidden
+  background-color: var(--color-surface)
+  img
+    width: 100%
+    transition: transform 600ms var(--ease-out)
+  &:hover img,
+  &:focus-visible img
+    transform: scale(1.04)
 
-.breakpoint-on .classynav ul li.active a
-  color: $accent
+.zoom-icon
+  position: absolute
+  top: 50%
+  left: 50%
+  width: 52px
+  height: 52px
+  margin: -26px 0 0 -26px
+  font-size: 30px
+  line-height: 52px
+  text-align: center
+  color: var(--color-on-accent)
+  background-color: var(--color-accent)
+  border-radius: 50%
+  opacity: 0
+  transform: scale(0.7)
+  transition: opacity 300ms, transform 300ms var(--ease-out)
+  .portfolio-img:hover &,
+  .portfolio-img:focus-visible &
+    opacity: 1
+    transform: none
 
-// 背景写真の上でも読めるよう、現在地は赤ではなく白で示します。
-.breadcrumb-area .breadcrumb .breadcrumb-item.active
-  color: rgba(255, 255, 255, 0.85)
+// 作者情報は、詳細ページでは本文のあとに続け、トップではセクションいっぱいに広げます。
+app-author-area
+  display: block
+  padding: clamp(72px, 10vw, 144px) var(--gutter) 0
+
+.section app-author-area
+  width: 100%
+  padding: 0
+
+// ---------------------------------------------------------------
+// フッター
+// ---------------------------------------------------------------
+
+.site-footer
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  justify-content: space-between
+  gap: 8px 24px
+  margin-top: clamp(72px, 10vw, 144px)
+  padding: 28px var(--gutter)
+  font-size: 14px
+  border-top: 1px solid var(--color-surface)
+
+// トップでは最後のセクションのすぐ下に置きます。
+.has-sections .site-footer
+  margin-top: 0
+
+@keyframes rise
+  from
+    transform: translateY(110%)
+
+@keyframes menu-in
+  from
+    transform: translateY(-100%)
+
+@keyframes slide-in
+  from
+    transform: translateX(calc(-100% - 24px))

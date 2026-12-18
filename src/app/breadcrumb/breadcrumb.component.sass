@@ -1,0 +1,62 @@
+.page-top
+  display: grid
+  grid-template-columns: repeat(12, minmax(0, 1fr))
+  align-items: center
+  min-height: min(100svh, 980px)
+  max-width: 1440px
+  margin: 0 auto
+  padding: calc(var(--header-height) + 16px) var(--gutter) 48px
+  @media (max-width: 900px)
+    grid-template-columns: minmax(0, 1fr)
+    align-content: center
+    min-height: 0
+    padding-bottom: 0
+
+.page-top__text
+  grid-column: 1 / span 7
+  grid-row: 1
+  @media (max-width: 900px)
+    grid-column: 1
+    grid-row: 2
+    margin-top: -0.7em
+
+.page-top__visual
+  grid-column: 5 / span 8
+  grid-row: 1
+  @media (max-width: 900px)
+    grid-column: 1
+    grid-row: 1
+    margin-right: calc(var(--gutter) * -1)
+
+.frame
+  aspect-ratio: 16 / 9
+  max-height: 70svh
+  margin-left: auto
+  @media (max-width: 900px)
+    aspect-ratio: 16 / 10
+
+.breadcrumb
+  display: flex
+  flex-wrap: wrap
+  gap: 0 0.6em
+  padding: 0
+  font-size: 15px
+  letter-spacing: 0.06em
+  list-style: none
+  li + li::before
+    content: "/"
+    margin-right: 0.6em
+    opacity: 0.5
+
+// 詳細ページは、最初に開いたときに文字が左から入ります。
+@media (prefers-reduced-motion: no-preference)
+  .reveal
+    animation: page-reveal 900ms var(--ease-in-out) both
+  .ink-lines
+    animation-delay: 120ms
+  nav.reveal
+    animation-delay: 240ms
+
+@keyframes page-reveal
+  from
+    transform: translateX(calc(-100% - 24px))

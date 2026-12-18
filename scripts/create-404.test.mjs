@@ -32,7 +32,8 @@ test('index.html はヒーローの表示と同じ URL と条件で、画像を 
   const sass = await read('src/app/hero-area/hero-area.component.sass');
   const desktop = page.match(/\bbackgroundImagePath="([^"]+)"/)[1];
   const mobile = page.match(/\bmobileBackgroundImagePath="([^"]+)"/)[1];
-  const mobileMedia = sass.match(/@media (\(.+\))/)[1];
+  // モバイル用の画像へ切り替える @media の条件です。
+  const mobileMedia = sass.match(/@media (\(.+\))\n\s+background-image: var\(--hero-image-mobile\)/)[1];
 
   const preloads = index.match(/<link rel="preload" as="image"[^>]*>/g) ?? [];
 
