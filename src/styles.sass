@@ -275,6 +275,10 @@ a.single-portfolio-content
     opacity: 1
     visibility: visible
 
+// 全画面表示の間は、背後のページをスクロールさせません。
+html:has(.image-viewer[open])
+  overflow: hidden
+
 // 固定ヘッダーより前面にライトボックスを出します。
 .mfp-bg
   z-index: 100000
