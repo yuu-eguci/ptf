@@ -32,7 +32,7 @@ describe('ProjectComponent', () => {
   });
 
   it('タグを表示します', () => {
-    const tags = Array.from(fixture.nativeElement.querySelectorAll('.tag') as NodeListOf<HTMLElement>).map(e => e.textContent.trim());
+    const tags = Array.from(fixture.nativeElement.querySelectorAll('.post-category') as NodeListOf<HTMLElement>).map(e => e.textContent.trim());
     expect(tags).toEqual(['ios', 'dropbox']);
   });
 

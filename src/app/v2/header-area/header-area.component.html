@@ -1,0 +1,33 @@
+<header class="site-header" [class.is-scrolled]="scrolled">
+  <a class="brand" routerLink="/v2">Yuu Eguci</a>
+  <button type="button"
+          class="menu-toggle"
+          aria-controls="site-menu"
+          [attr.aria-expanded]="menuOpen"
+          [attr.aria-label]="menuOpen ? 'Close menu' : 'Open menu'"
+          (click)="openMenu()">
+    <span class="menu-icon" aria-hidden="true"></span>
+  </button>
+</header>
+
+<dialog #menu id="site-menu" class="site-menu" aria-label="Menu" (close)="onMenuClose()">
+  <div class="site-menu__bar">
+    <a class="brand" routerLink="/v2" (click)="closeMenu()">Yuu Eguci</a>
+    <button type="button" class="menu-close" aria-label="Close menu" (click)="closeMenu()">
+      <span class="menu-icon menu-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <nav aria-label="Main">
+    <ul>
+      @for (item of navItems; track item.page) {
+        <li>
+          <a [routerLink]="item.path"
+             [attr.aria-current]="currentPage === item.page ? 'page' : null"
+             (click)="closeMenu()">
+            <span class="site-menu__label">{{ item.label }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+</dialog>

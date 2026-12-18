@@ -5,7 +5,6 @@ import { IndexItemComponent } from './index-item.component';
 
 describe('IndexItemComponent', () => {
   let fixture: ComponentFixture<IndexItemComponent>;
-  let root: HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -18,40 +17,22 @@ describe('IndexItemComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(IndexItemComponent);
     Object.assign(fixture.componentInstance, {
-      number: '01',
       contentTitle: 'Engineering',
       contentDescription: 'desc',
       contentUrl: 'engineering',
-      imageUrl: '/assets/img/bg-img/page-header-1.webp',
+      thumbnailUrl: '/assets/img/bg-img/index-item-1.webp',
     });
     fixture.detectChanges();
-    root = fixture.nativeElement;
   });
 
-  it('見出しと説明文を出し、対象ページへのリンクを 1 つだけ置きます', () => {
-    expect(root.querySelector('h2').textContent.trim()).toBe('Engineering');
-    expect(root.textContent).toContain('desc');
-    const links: HTMLAnchorElement[] = Array.from(root.querySelectorAll('a'));
-    expect(links.length).toBe(1);
-    expect(links[0].getAttribute('href')).toBe('/engineering');
-    expect(links[0].textContent.replace(/\s+/g, ' ').trim()).toBe('View Engineering');
+  it('カード全体が対象ページへのリンクになります', () => {
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('a');
+    expect(link.getAttribute('href')).toBe('/engineering');
+    expect(link.querySelector('h2').textContent).toContain('Engineering');
   });
 
-  it('画像と通し番号は装飾なので、読み上げの対象から外します', () => {
-    const img: HTMLImageElement = root.querySelector('img');
+  it('サムネイルは装飾なので空の alt にします', () => {
+    const img: HTMLImageElement = fixture.nativeElement.querySelector('img');
     expect(img.getAttribute('alt')).toBe('');
-    expect(img.getAttribute('src')).toBe('/assets/img/bg-img/page-header-1.webp');
-    expect(root.querySelector('.index-item__number').getAttribute('aria-hidden')).toBe('true');
-  });
-
-  it('読み込み前でも枠が崩れないよう、画像の寸法を指定して遅延読み込みします', () => {
-    const img: HTMLImageElement = root.querySelector('img');
-    expect(img.getAttribute('width')).toBe('1920');
-    expect(img.getAttribute('height')).toBe('600');
-    expect(img.getAttribute('loading')).toBe('lazy');
-  });
-
-  it('カーソルに合わせて動かす層を持ちます', () => {
-    expect(root.querySelectorAll('[data-depth]').length).toBeGreaterThan(1);
   });
 });

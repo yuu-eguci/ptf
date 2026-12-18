@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
+import vm from 'node:vm';
 
-import { removeImagePreloads } from './create-404.mjs';
+import { fallbackPages, removeImagePreloads } from './create-404.mjs';
 
 const read = path => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -32,8 +33,7 @@ test('index.html はヒーローの表示と同じ URL と条件で、画像を 
   const sass = await read('src/app/hero-area/hero-area.component.sass');
   const desktop = page.match(/\bbackgroundImagePath="([^"]+)"/)[1];
   const mobile = page.match(/\bmobileBackgroundImagePath="([^"]+)"/)[1];
-  // モバイル用の画像へ切り替える @media の条件です。
-  const mobileMedia = sass.match(/@media (\(.+\))\n\s+background-image: var\(--hero-image-mobile\)/)[1];
+  const mobileMedia = sass.match(/@media (\(.+\))/)[1];
 
   const preloads = index.match(/<link rel="preload" as="image"[^>]*>/g) ?? [];
 
@@ -41,4 +41,45 @@ test('index.html はヒーローの表示と同じ URL と条件で、画像を 
     `<link rel="preload" as="image" href="${mobile}" media="${mobileMedia}" fetchpriority="high">`,
     `<link rel="preload" as="image" href="${desktop}" media="not all and ${mobileMedia}" fetchpriority="high">`,
   ]);
+});
+
+test('v2 のトップは index.html と同じ画像を、同じ条件で表示します', async () => {
+  const v1Page = await read('src/app/index-page/index-page.component.html');
+  const v2Page = await read('src/app/v2/index-page/index-page.component.html');
+  const v1Sass = await read('src/app/hero-area/hero-area.component.sass');
+  const v2Sass = await read('src/app/v2/hero-area/hero-area.component.sass');
+  const images = page => [/\bbackgroundImagePath="([^"]+)"/, /\bmobileBackgroundImagePath="([^"]+)"/].map(re => page.match(re)[1]);
+  const mobileMedia = sass => sass.match(/@media (\(.+\))\n\s+background-image: var\(--hero-image-mobile\)/)[1];
+
+  assert.deepEqual(images(v2Page), images(v1Page));
+  assert.equal(mobileMedia(v2Sass), v1Sass.match(/@media (\(.+\))/)[1]);
+});
+
+test('/v2 で直接開く v2.html は、ヒーロー画像の preload を残します。それ以外のページ用の 404.html からは除きます', () => {
+  const html = '<link rel="preload" as="image" href="/a.webp" fetchpriority="high">\n<app-root></app-root>';
+
+  const pages = fallbackPages(html);
+
+  assert.deepEqual(Object.keys(pages).sort(), ['404.html', 'v2.html']);
+  assert.equal(pages['v2.html'], html);
+  assert.doesNotMatch(pages['404.html'], /a\.webp/);
+});
+
+test('index.html は URL に合う版の CSS だけを、描画の前に読みます', async () => {
+  const index = await read('src/index.html');
+  const script = index.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const written = pathname => {
+    const out = [];
+    vm.runInNewContext(script, { location: { pathname }, document: { write: html => out.push(html) } });
+    return out;
+  };
+
+  for (const pathname of ['/', '/engineering', '/artworks', '/journey', '/v20']) {
+    assert.deepEqual(written(pathname), ['<link rel="stylesheet" href="/v1.css" data-theme="v1">'], pathname);
+  }
+  for (const pathname of ['/v2', '/v2/', '/v2/engineering', '/v2/artworks', '/v2/journey']) {
+    assert.deepEqual(written(pathname), ['<link rel="stylesheet" href="/v2.css" data-theme="v2">'], pathname);
+  }
+  // スクリプトは、フォントの読み込み指定よりあと、head の最後に置きます。
+  assert.match(index, /<\/script>\s*<\/head>/);
 });

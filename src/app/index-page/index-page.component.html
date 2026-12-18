@@ -1,56 +1,31 @@
 <app-header-area currentPage="index"></app-header-area>
 
-<div class="sections">
-  <section id="intro" class="section section--intro" tabindex="-1" aria-labelledby="intro-title">
-    <app-hero-area backgroundImagePath="/assets/img/bg-img/hero2.webp"
-                   mobileBackgroundImagePath="/assets/img/bg-img/hero2-mobile.webp"></app-hero-area>
-  </section>
+<app-hero-area backgroundImagePath="/assets/img/bg-img/hero2.webp"
+               mobileBackgroundImagePath="/assets/img/bg-img/hero2-mobile.webp"></app-hero-area>
 
-  <section id="engineering" class="section" tabindex="-1" aria-labelledby="engineering-title">
-    <app-index-item number="01"
-                    headingId="engineering-title"
-                    contentTitle="Engineering"
-                    contentDescription="Skills, development flow and projects as a full stack web developer"
-                    contentUrl="engineering"
-                    imageUrl="/assets/img/bg-img/page-header-1.webp">
-    </app-index-item>
-  </section>
+<section class="alime-blog-area index-cards" aria-label="Contents">
+  <div class="container">
+    <div class="row">
+      <app-index-item contentTitle="Engineering"
+                      contentDescription="Skills, development flow and projects as a full stack web developer"
+                      contentUrl="engineering"
+                      thumbnailUrl="/assets/img/bg-img/index-item-1.webp"
+                      class="col-12 col-md-6 col-lg-4">
+      </app-index-item>
+      <app-index-item contentTitle="Artworks"
+                      contentDescription="I write, I draw, I paint, I create and I develop"
+                      contentUrl="artworks"
+                      thumbnailUrl="/assets/img/bg-img/index-item-3.webp"
+                      class="col-12 col-md-6 col-lg-4">
+      </app-index-item>
+      <app-index-item contentTitle="Homeless journey"
+                      contentDescription="Have you ever seen people who travel homeless?"
+                      contentUrl="journey"
+                      thumbnailUrl="/assets/img/bg-img/index-item-4.webp"
+                      class="col-12 col-md-6 col-lg-4">
+      </app-index-item>
+    </div>
+  </div>
+</section>
 
-  <section id="artworks" class="section" tabindex="-1" aria-labelledby="artworks-title">
-    <app-index-item number="02"
-                    headingId="artworks-title"
-                    contentTitle="Artworks"
-                    contentDescription="I write, I draw, I paint, I create and I develop"
-                    contentUrl="artworks"
-                    imageUrl="/assets/img/bg-img/page-header-2.webp">
-    </app-index-item>
-  </section>
-
-  <section id="journey" class="section" tabindex="-1" aria-labelledby="journey-title">
-    <app-index-item number="03"
-                    headingId="journey-title"
-                    contentTitle="Homeless journey"
-                    contentDescription="Have you ever seen people who travel homeless?"
-                    contentUrl="journey"
-                    imageUrl="/assets/img/bg-img/page-header-3.webp">
-    </app-index-item>
-  </section>
-
-  <section id="author" class="section section--author" tabindex="-1">
-    <app-author-area></app-author-area>
-  </section>
-</div>
-
-<nav class="section-nav" aria-label="Sections">
-  <ul>
-    @for (section of sections; track section.id) {
-      <li>
-        <a [href]="'#' + section.id"
-           [attr.aria-current]="active() === section.id ? 'true' : null"
-           (click)="goTo($event, section.id)">
-          <span class="section-nav__label">{{ section.label }}</span>
-        </a>
-      </li>
-    }
-  </ul>
-</nav>
+<app-author-area></app-author-area>

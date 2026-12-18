@@ -18,6 +18,10 @@ test('テンプレートとコンポーネントで使うアイコンを、過�
       used.add(fontAwesome ?? devicon ?? elegant);
     }
   }
+  // パンくずの区切りは HTML ではなく alime.css の content で表示しています。
+  assert.match(await read('src/assets/css/alime.css'), /content: '\\f054';/);
+  used.add('fa-chevron-right');
+
   const registered = FONTS.flatMap(font => Object.keys(font.icons));
   assert.deepEqual(registered.sort(), [...used].sort());
 });

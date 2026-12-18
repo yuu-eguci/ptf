@@ -1,0 +1,57 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { GalleryItemComponent } from '../../gallery-item/gallery-item.component';
+import { ImageViewerComponent } from '../../image-viewer/image-viewer.component';
+import { expectLinksOpenViewer } from '../../image-viewer/testing';
+
+import { V2ArtworksPageComponent } from './artworks-page.component';
+
+describe('V2ArtworksPageComponent', () => {
+  let fixture: ComponentFixture<V2ArtworksPageComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [V2ArtworksPageComponent, GalleryItemComponent, ImageViewerComponent],
+      schemas: [NO_ERRORS_SCHEMA],
+    }).compileComponents();
+  });
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(V2ArtworksPageComponent);
+    fixture.detectChanges();
+  });
+
+  it('全 56 枚の画像をギャラリーに並べます', () => {
+    const imgs: HTMLImageElement[] = Array.from(fixture.nativeElement.querySelectorAll('.gallery-grid img'));
+    expect(imgs.length).toBe(56);
+    expect(imgs[0].getAttribute('src')).toBe('/assets/img/art-img/0.webp');
+    expect(imgs[0].getAttribute('alt')).toBe('Artwork 1');
+  });
+
+  it('すべての画像を、ページの並び順のまま全画面表示で開きます', () => {
+    expectLinksOpenViewer(fixture, Array.from({ length: 56 }, (_, i) => `Artwork ${i + 1}`));
+  });
+
+  it('新しいタブで開く操作では、全画面表示を開きません', () => {
+    const dialog: HTMLDialogElement = fixture.nativeElement.querySelector('dialog');
+    dialog.showModal = vi.fn();
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('a.portfolio-img');
+    // jsdom はページを移動できないので、確認のあとで既定の動作を止めます。
+    let prevented: boolean;
+    document.addEventListener('click', event => {
+      prevented = event.defaultPrevented;
+      event.preventDefault();
+    }, { once: true });
+
+    document.body.append(fixture.nativeElement);
+    link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true }));
+
+    expect(prevented).toBe(false);
+    expect(dialog.showModal).not.toHaveBeenCalled();
+  });
+
+  it('見出しの背景画像は WebP を参照します', () => {
+    const header: HTMLElement = fixture.nativeElement.querySelector('app-v2-breadcrumb');
+    expect(header.getAttribute('backgroundImagePath')).toMatch(/^\/assets\/img\/.+\.webp$/);
+  });
+});

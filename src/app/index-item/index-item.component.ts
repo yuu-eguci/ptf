@@ -7,10 +7,8 @@ import { Component, Input } from '@angular/core';
   standalone: false
 })
 export class IndexItemComponent {
-  @Input() number = '';
-  @Input() headingId = '';
   @Input() contentTitle = '';
   @Input() contentDescription = '';
   @Input() contentUrl = '';
-  @Input() imageUrl = '';
+  @Input() thumbnailUrl = '';
 }

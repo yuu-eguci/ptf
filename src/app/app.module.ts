@@ -11,13 +11,9 @@ import { HeaderAreaComponent } from './header-area/header-area.component';
 import { IndexPageComponent } from './index-page/index-page.component';
 import { IndexItemComponent } from './index-item/index-item.component';
 import { BreadcrumbComponent } from './breadcrumb/breadcrumb.component';
-import { ProjectComponent } from './project/project.component';
-import { GalleryItemComponent } from './gallery-item/gallery-item.component';
 import { JourneyPageComponent } from './journey-page/journey-page.component';
-import { SkillBadgesComponent } from './skill-badges/skill-badges.component';
-import { ImageViewerComponent } from './image-viewer/image-viewer.component';
 import { BackToTopComponent } from './back-to-top/back-to-top.component';
-import { ParallaxDirective } from './motion/parallax.directive';
+import { SharedModule } from './shared.module';
 
 @NgModule({
   declarations: [
@@ -30,17 +26,13 @@ import { ParallaxDirective } from './motion/parallax.directive';
     IndexPageComponent,
     IndexItemComponent,
     BreadcrumbComponent,
-    ProjectComponent,
-    GalleryItemComponent,
     JourneyPageComponent,
-    SkillBadgesComponent,
-    BackToTopComponent,
-    ImageViewerComponent,
-    ParallaxDirective
+    BackToTopComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    SharedModule
   ],
   providers: [],
   bootstrap: [AppComponent]

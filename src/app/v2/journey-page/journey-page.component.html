@@ -1,0 +1,25 @@
+<app-v2-header-area currentPage="journey"></app-v2-header-area>
+
+<app-v2-breadcrumb currentPageTitle="Homeless journey" backgroundImagePath="/assets/img/bg-img/page-header-3.webp"></app-v2-breadcrumb>
+
+<section class="content-section" aria-labelledby="journey-heading">
+  <h2 class="section-title" id="journey-heading">A 1-year journey at 18, a 1-month journey at 28</h2>
+  <div class="prose">
+    <p>
+      A life of sleeping outdoors.
+      It's okay to be caught in the rain and exposed to the sun.
+      All creatures on the earth live that way.
+      Take a look anyway!
+    </p>
+  </div>
+</section>
+
+<div class="gallery-grid">
+  @for (image of images; track image.src) {
+    <div class="gallery-grid-item">
+      <app-gallery-item [imgAlt]="image.alt" [imgUrl]="image.src" (click)="viewer.openFromClick($event, $index)"></app-gallery-item>
+    </div>
+  }
+</div>
+
+<app-image-viewer #viewer [images]="images"></app-image-viewer>

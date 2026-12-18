@@ -17,13 +17,13 @@ describe('AuthorAreaComponent', () => {
   });
 
   it('アイコンだけのリンクは読み上げ用のラベルを持ちます', () => {
-    const links: HTMLAnchorElement[] = Array.from(fixture.nativeElement.querySelectorAll('.author__links a'));
+    const links: HTMLAnchorElement[] = Array.from(fixture.nativeElement.querySelectorAll('.member-social-info a'));
     expect(links.length).toBe(4);
     links.forEach(a => expect(a.getAttribute('aria-label')).toBeTruthy());
   });
 
   it('外部サイトへのリンクは新しいタブで安全に開きます', () => {
-    const links: HTMLAnchorElement[] = Array.from(fixture.nativeElement.querySelectorAll('.author__links a[href^="https://"]'));
+    const links: HTMLAnchorElement[] = Array.from(fixture.nativeElement.querySelectorAll('.member-social-info a[href^="https://"]'));
     expect(links.length).toBe(3);
     links.forEach(a => {
       expect(a.target).toBe('_blank');

@@ -14,7 +14,12 @@ export const FONTS = [
     source: `${FONT_AWESOME}/fa-solid-900.ttf`,
     selector: '.fas',
     icons: {
+      'fa-chevron-right': 0xf054,
+      'fa-code': 0xf121,
       'fa-envelope': 0xf0e0,
+      'fa-home': 0xf015,
+      'fa-motorcycle': 0xf21c,
+      'fa-palette': 0xf53f,
       'fa-pen-nib': 0xf5ad,
       'fa-qrcode': 0xf029,
       'fa-server': 0xf233,

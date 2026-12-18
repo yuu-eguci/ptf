@@ -2,7 +2,7 @@
   position: fixed
   right: 40px
   bottom: 40px
-  z-index: 95
+  z-index: 15962536
   width: 40px
   height: 40px
   padding: 0
@@ -11,9 +11,10 @@
   font-size: 20px
   line-height: 40px
   text-align: center
-  color: var(--color-on-accent)
-  background-color: var(--color-accent)
-  box-shadow: 0 12px 24px -10px rgba(47, 74, 158, 0.7)
+  // 色は v2 の CSS で変えられるようにし、指定がなければ v1 の色にします。
+  color: var(--back-to-top-color, #fff)
+  background-color: var(--back-to-top-background, #fc6060)
+  box-shadow: var(--back-to-top-shadow, 0 2px 40px 8px rgba(15, 15, 15, 0.15))
   // 隠れている間は Tab でフォーカスが入らないようにします。
   visibility: hidden
   opacity: 0
@@ -22,7 +23,7 @@
     visibility: visible
     opacity: 1
   &:hover, &:focus
-    background-color: var(--color-accent-2)
+    background-color: var(--back-to-top-hover-background, #000)
   @media only screen and (max-width: 767px)
     right: 20px
     bottom: 20px
