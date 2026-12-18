@@ -114,19 +114,19 @@
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-12 col-md-5 mb-30">
-        <a class="single-portfolio-content portfolio-img" href="/assets/img/bg-img/my-flow-2.webp" aria-label="Open Conventional development flow">
+        <a class="single-portfolio-content portfolio-img" href="/assets/img/bg-img/my-flow-2.webp" (click)="viewer.openFromClick($event, 0)" aria-label="Open Conventional development flow">
           <img src="/assets/img/bg-img/my-flow-2.webp" alt="Conventional development flow" loading="lazy">
           <span class="hover-content" aria-hidden="true"><span class="zoom-icon">+</span></span>
         </a>
       </div>
       <div class="col-12 col-md-5 mb-30">
-        <a class="single-portfolio-content portfolio-img" href="/assets/img/bg-img/my-flow-1.webp" aria-label="Open New development flow">
+        <a class="single-portfolio-content portfolio-img" href="/assets/img/bg-img/my-flow-1.webp" (click)="viewer.openFromClick($event, 1)" aria-label="Open New development flow">
           <img src="/assets/img/bg-img/my-flow-1.webp" alt="New development flow" loading="lazy">
           <span class="hover-content" aria-hidden="true"><span class="zoom-icon">+</span></span>
         </a>
       </div>
       <div class="col-12 col-md-10 mb-30">
-        <a class="single-portfolio-content portfolio-img" href="/assets/img/bg-img/i-am-in-charge-of-these-areas.webp" aria-label="Open The areas I am in charge of">
+        <a class="single-portfolio-content portfolio-img" href="/assets/img/bg-img/i-am-in-charge-of-these-areas.webp" (click)="viewer.openFromClick($event, 2)" aria-label="Open The areas I am in charge of">
           <img src="/assets/img/bg-img/i-am-in-charge-of-these-areas.webp" alt="The areas I am in charge of" loading="lazy">
           <span class="hover-content" aria-hidden="true"><span class="zoom-icon">+</span></span>
         </a>
@@ -311,3 +311,5 @@
 <!-- Blog Area End -->
 
 <app-author-area></app-author-area>
+
+<app-image-viewer #viewer [images]="flowImages"></app-image-viewer>

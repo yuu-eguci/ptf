@@ -1,6 +1,8 @@
-import { AfterViewInit, Component } from '@angular/core';
-import $ from 'jquery';
-import 'magnific-popup';
+import { Component } from '@angular/core';
+
+import { ViewerImage } from '../image-viewer/image-viewer.component';
+
+const PHOTO_COUNT = 20;
 
 @Component({
   selector: 'app-journey-page',
@@ -8,28 +10,10 @@ import 'magnific-popup';
   styleUrls: ['./journey-page.component.sass'],
   standalone: false
 })
-export class JourneyPageComponent implements AfterViewInit {
+export class JourneyPageComponent {
 
-  // The array that has the galleryItem number of elements.
-  galleryItemLength: Array<number> = [];
-
-  constructor() {
-    // As ngFor variable, index will be used for values of 0 to n, fill can be used.
-    this.galleryItemLength = new Array(20).fill(null);
-  }
-
-  ngAfterViewInit() {
-
-    $('.portfolio-img').magnificPopup({
-      type: 'image',
-      gallery: {
-        enabled: true,
-        preload: [0, 2],
-        navigateByImgClick: true,
-        tPrev: 'Previous',
-        tNext: 'Next'
-      }
-    });
-  }
-
+  images: ViewerImage[] = Array.from({ length: PHOTO_COUNT }, (_, i) => ({
+    src: `/assets/img/journey-img/${i}.webp`,
+    alt: `Journey photo ${i + 1}`,
+  }));
 }

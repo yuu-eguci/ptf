@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { ImageViewerComponent } from '../image-viewer/image-viewer.component';
+import { expectLinksOpenViewer } from '../image-viewer/testing';
 import { GalleryItemComponent } from '../gallery-item/gallery-item.component';
 
 import { JourneyPageComponent } from './journey-page.component';
@@ -9,7 +11,7 @@ describe('JourneyPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [JourneyPageComponent, GalleryItemComponent],
+      declarations: [JourneyPageComponent, GalleryItemComponent, ImageViewerComponent],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   });
@@ -29,5 +31,9 @@ describe('JourneyPageComponent', () => {
   it('見出しの背景画像は WebP を参照します', () => {
     const header: HTMLElement = fixture.nativeElement.querySelector('app-breadcrumb');
     expect(header.getAttribute('backgroundImagePath')).toMatch(/^\/assets\/img\/.+\.webp$/);
+  });
+
+  it('拡大できる画像を、ページの並び順のまま全画面表示で開きます', () => {
+    expectLinksOpenViewer(fixture, Array.from({ length: 20 }, (_, i) => `Journey photo ${i + 1}`));
   });
 });

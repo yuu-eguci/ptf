@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { ImageViewerComponent } from '../image-viewer/image-viewer.component';
+import { expectLinksOpenViewer } from '../image-viewer/testing';
 
 import { EngineeringPageComponent } from './engineering-page.component';
 
@@ -8,7 +10,7 @@ describe('EngineeringPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [EngineeringPageComponent],
+      declarations: [EngineeringPageComponent, ImageViewerComponent],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   });
@@ -40,5 +42,9 @@ describe('EngineeringPageComponent', () => {
     ];
     expect(urls.length).toBe(30);
     urls.forEach(url => expect(url).toMatch(/^\/assets\/img\/.+\.webp$/));
+  });
+
+  it('拡大できる画像を、ページの並び順のまま全画面表示で開きます', () => {
+    expectLinksOpenViewer(fixture, ['Conventional development flow', 'New development flow', 'The areas I am in charge of']);
   });
 });

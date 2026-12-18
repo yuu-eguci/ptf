@@ -32,7 +32,6 @@ Last Update: Feb 22, 2019
 /* Import Fonts & All CSS */
 @import url(../../../node_modules/bootstrap/dist/css/bootstrap.min.css);
 @import url(./classy-nav.css);
-@import url(../../../node_modules/magnific-popup/dist/magnific-popup.css);
 @import url(../icons/icons.css);
 /* :: 01.0 Reboot CSS */
 * {
@@ -107,35 +106,6 @@ ul {
   background-size: cover !important;
   background-repeat: no-repeat !important; }
 
-.mfp-image-holder .mfp-close,
-.mfp-iframe-holder .mfp-close {
-  position: fixed;
-  z-index: 100;
-  color: #ffffff;
-  right: 20px;
-  text-align: center;
-  padding-right: 0;
-  width: 100%;
-  top: 20px;
-  width: 30px;
-  background: #fc6060;
-  height: 30px;
-  line-height: 30px; }
-
-img.mfp-img {
-  -webkit-box-shadow: 0 2px 40px 8px rgba(15, 15, 15, 0.15);
-  box-shadow: 0 2px 40px 8px rgba(15, 15, 15, 0.15); }
-
-button.mfp-close,
-button.mfp-arrow {
-  background: #fc6060; }
-
-.mfp-bottom-bar {
-  display: none !important; }
-
-.mfp-bg {
-  background-color: #000000; }
-
 .bg-transparent {
   background-color: transparent !important; }
 
@@ -154,18 +124,6 @@ input:required {
 
 .border {
   border-color: #ebebeb; }
-
-.mfp-arrow-left::after {
-  border-right-color: transparent; }
-
-.mfp-arrow-left::before {
-  border-right-color: #ffffff; }
-
-.mfp-arrow-right::after {
-  border-left-color: transparent; }
-
-.mfp-arrow-right::before {
-  border-left-color: #ffffff; }
 
 /* :: 02.0 Spacing CSS */
 .mt-15 {
