@@ -20,7 +20,9 @@
                     <a [routerLink]="item.path"
                        [attr.aria-current]="currentPage === item.page ? 'page' : null"
                        (click)="closeMenu()">
-                      <i [class]="item.icon" aria-hidden="true"></i>
+                      @if (item.icon) {
+                        <i [class]="item.icon" aria-hidden="true"></i>
+                      }
                       {{ item.label }}
                     </a>
                   </li>

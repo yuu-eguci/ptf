@@ -23,7 +23,16 @@ describe('HeaderAreaComponent', () => {
   it('全ページへのナビゲーションを href 付きのリンクで出します', () => {
     const links: HTMLAnchorElement[] = Array.from(fixture.nativeElement.querySelectorAll('#nav a[href]'));
     const hrefs = links.map(a => a.getAttribute('href'));
-    expect(hrefs).toEqual(['/', '/engineering', '/artworks', '/journey']);
+    expect(hrefs).toEqual(['/', '/engineering', '/artworks', '/journey', '/v2']);
+  });
+
+  it('メニューの最後に v2 へのリンクを 1 つだけ出します', () => {
+    const links: HTMLAnchorElement[] = Array.from(fixture.nativeElement.querySelectorAll('#nav a'));
+    const v2 = links.filter(a => a.textContent.trim() === 'v2');
+    expect(v2.length).toBe(1);
+    expect(v2[0]).toBe(links.at(-1));
+    expect(v2[0].getAttribute('href')).toBe('/v2');
+    expect(v2[0].querySelector('i')).toBeNull();
   });
 
   it('現在のページを aria-current で示します', () => {

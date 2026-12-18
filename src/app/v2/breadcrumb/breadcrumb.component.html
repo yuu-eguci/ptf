@@ -1,0 +1,19 @@
+<section class="page-top" appParallax>
+  <div class="page-top__text" data-depth="0.35">
+    <h1 class="display-title"><span class="reveal">{{ currentPageTitle }}</span></h1>
+    <span class="ink-lines reveal" aria-hidden="true"><span></span><span></span></span>
+    <nav class="reveal" aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a routerLink="/v2">Index</a></li>
+        <li aria-current="page">{{ currentPageTitle }}</li>
+      </ol>
+    </nav>
+  </div>
+  <div class="page-top__visual">
+    <div class="frame reveal-frame" data-depth="0.9">
+      <img [src]="backgroundImagePath" alt="" width="1920" height="600" fetchpriority="high">
+      <span class="frame__cover" aria-hidden="true"></span>
+      <span class="frame__cover frame__cover--second" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>

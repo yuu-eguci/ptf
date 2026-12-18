@@ -1,5 +1,7 @@
-// build 済みの index.html から、GitHub Pages の SPA フォールバック用 404.html を作ります。
-// 404.html はトップ以外への直接アクセスで使われるので、トップ専用の画像 preload を除きます。
+// build 済みの index.html から、GitHub Pages で直接開かれる HTML を作ります。
+// - 404.html: トップ以外への直接アクセスで使う SPA フォールバックです。トップ専用の画像 preload を除きます。
+// - v2.html: /v2 への直接アクセスで使います。v2 のトップは index.html と同じヒーロー画像なので、preload を残します。
+// どの版の CSS を読むかは、index.html のスクリプトが URL から選びます。
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
@@ -13,8 +15,17 @@ export function removeImagePreloads(html) {
   return result;
 }
 
+export function fallbackPages(html) {
+  return {
+    '404.html': removeImagePreloads(html),
+    'v2.html': html,
+  };
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dist = new URL('../dist/ptf/browser/', import.meta.url);
   const html = await readFile(new URL('index.html', dist), 'utf8');
-  await writeFile(new URL('404.html', dist), removeImagePreloads(html));
+  for (const [name, page] of Object.entries(fallbackPages(html))) {
+    await writeFile(new URL(name, dist), page);
+  }
 }

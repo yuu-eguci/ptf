@@ -13,8 +13,9 @@ ul.skill-badges
     font-size: 15px
     font-weight: 500
     line-height: 34px
-    color: #333
-    background: #f4f4f6
+    // 色は v2 の CSS で変えられるようにし、指定がなければ v1 の色にします。
+    color: var(--skill-badge-color, #333)
+    background: var(--skill-badge-background, #f4f4f6)
     border-radius: 4px
     overflow: hidden
     white-space: nowrap

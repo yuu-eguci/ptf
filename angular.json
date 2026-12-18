@@ -28,8 +28,10 @@
               "src/assets"
             ],
             "styles": [
-              "src/assets/css/alime.css",
-              "src/styles.sass"
+              { "input": "src/assets/css/alime.css", "bundleName": "v1", "inject": false },
+              { "input": "src/styles.sass", "bundleName": "v1", "inject": false },
+              { "input": "src/assets/icons/icons.css", "bundleName": "v2", "inject": false },
+              { "input": "src/styles-v2.sass", "bundleName": "v2", "inject": false }
             ],
             "budgets": [
               {

@@ -18,6 +18,8 @@ export class HeaderAreaComponent implements OnInit {
     { page: 'engineering', path: '/engineering', label: 'Engineering', icon: 'fas fa-code' },
     { page: 'artworks', path: '/artworks', label: 'Artworks', icon: 'fas fa-palette' },
     { page: 'journey', path: '/journey', label: 'Journey', icon: 'fas fa-motorcycle' },
+    // 新しいデザインのサイト (/v2) への入り口です。
+    { page: 'v2', path: '/v2', label: 'v2', icon: '' },
   ];
 
   menuOpen = false;
