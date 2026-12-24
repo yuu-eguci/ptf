@@ -4,6 +4,7 @@ import { GalleryItemComponent } from '../../gallery-item/gallery-item.component'
 import { ImageViewerComponent } from '../../image-viewer/image-viewer.component';
 import { expectLinksOpenViewer } from '../../image-viewer/testing';
 
+import artworkSizes from './artwork-sizes.json';
 import { V2ArtworksPageComponent } from './artworks-page.component';
 
 describe('V2ArtworksPageComponent', () => {
@@ -26,6 +27,18 @@ describe('V2ArtworksPageComponent', () => {
     expect(imgs.map(img => img.getAttribute('src'))).toEqual(Array.from({ length: 56 }, (_, i) => `/assets/img/art-img/${i}.webp`));
     expect(imgs.map(img => img.getAttribute('alt'))).toEqual(Array.from({ length: 56 }, (_, i) => `Artwork ${i + 1}`));
     expect(imgs.every(img => img.getAttribute('loading') === 'lazy')).toBe(true);
+  });
+
+  it('画像ごとの寸法を指定し、縦長と横長の絵を混ぜて並べます', () => {
+    const imgs: HTMLImageElement[] = Array.from(fixture.nativeElement.querySelectorAll('.gallery-grid img'));
+    const sizes = imgs.map(img => [Number(img.getAttribute('width')), Number(img.getAttribute('height'))]);
+    expect(sizes).toEqual(artworkSizes);
+    expect(sizes[0]).toEqual([600, 450]);
+    expect(sizes[5]).toEqual([314, 446]);
+  });
+
+  it('縦長と横長が混ざるので、一覧のマスは正方形にします', () => {
+    expect(fixture.nativeElement.querySelector('.gallery-grid').classList).toContain('gallery-grid--square');
   });
 
   it('一覧は普通にスクロールし、ホイールを 1 画面ずつの移動に使いません', () => {

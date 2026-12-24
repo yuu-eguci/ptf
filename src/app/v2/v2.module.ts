@@ -13,7 +13,7 @@ import { V2IndexPageComponent } from './index-page/index-page.component';
 import { V2JourneyPageComponent } from './journey-page/journey-page.component';
 import { ParallaxDirective } from './motion/parallax.directive';
 
-// メインの (v2 の) ページです。/v1 だけを見る人には読み込ませないよう、遅延読み込みにします。
+// サイトのページです。
 const routes: Routes = [
   { path: '', component: V2IndexPageComponent },
   { path: 'engineering', component: V2EngineeringPageComponent },

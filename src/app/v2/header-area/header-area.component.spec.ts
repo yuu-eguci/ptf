@@ -43,7 +43,7 @@ describe('V2HeaderAreaComponent', () => {
     expect(links.map(a => a.textContent.trim())).toEqual(['Index', 'Artworks', 'Journey', 'Engineering']);
   });
 
-  it('v1 へのリンクは置きません。リンクはすべてメインの (v2 の) ページへ向かいます', () => {
+  it('リンクはすべてサイトのページへ向かい、以前の URL (/v1 や /v2) は使いません', () => {
     const hrefs = Array.from(root.querySelectorAll('a'), a => a.getAttribute('href'));
     expect(hrefs.length).toBe(6);
     hrefs.forEach(href => expect(href).toMatch(/^\/(artworks|journey|engineering)?$/));

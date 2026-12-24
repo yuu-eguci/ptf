@@ -24,6 +24,19 @@ describe('ImageZoom', () => {
     expect(zoom.fitSize).toEqual({ width: 400, height: 300 });
   });
 
+  it('縦長の画像は高さで画面に合わせ、拡大しても画面からはみ出す向きにだけ動かせます', () => {
+    zoom.reset({ width: 314, height: 446 });
+    expect(zoom.fitSize.height).toBe(600);
+    expect(zoom.fitSize.width).toBeCloseTo(422.4, 1);
+
+    zoom.zoomTo(2);
+    zoom.panBy(300, -1000);
+    // 幅は 845px で画面 (1000px) に収まるので、横には動かしません。
+    expect(zoom.offset.x).toBe(0);
+    // 縦は、はみ出した 300px に、操作ボタンの高さ (72px) を足した分まで動かせます。
+    expect(zoom.offset.y).toBe(-372);
+  });
+
   it('指定した点の下にある画像の位置を保って拡大します', () => {
     const before = imagePointAt(600, 350);
     zoom.zoomTo(2, { x: 600, y: 350 });

@@ -10,8 +10,6 @@ export const RESIZE_DELAY = 150;
 const MIN_HEIGHT = 540;
 // 指をこれだけ動かしたら、次のセクションへ移ります。
 const SWIPE = 40;
-// 指の動きが、スクロールかタップかを見分ける距離です。
-const TOUCH_SLOP = 6;
 
 const KEY_DIRECTIONS: Record<string, number> = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 };
 
@@ -27,7 +25,7 @@ export class SectionPager {
   private animation = 0;
   private lastWheel = -Infinity;
   private wheelLocked = false;
-  private touch: { startY: number; lastY: number; mode: 'native' | 'page' | null } | null = null;
+  private touch: { startX: number; startY: number; lastY: number; mode: 'native' | 'page' | null } | null = null;
   private resizeTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(
@@ -68,8 +66,9 @@ export class SectionPager {
   }
 
   // 画面の中央にあるセクションの先頭にそろえます。画面より高いセクションはそのままにします。
+  // 指が触れている間は、ブラウザのツールバーの伸び縮みで画面の高さが変わるので、そろえません。
   realign() {
-    if (!this.enabled() || this.animation) {
+    if (!this.enabled() || this.animation || this.touch) {
       return;
     }
     const center = window.scrollY + window.innerHeight / 2;
@@ -79,8 +78,12 @@ export class SectionPager {
     }
   }
 
+  // ピンチで拡大している間は、拡大した画面の中を見て回れるよう、普通のスクロールのままにします。
   private enabled() {
-    return !prefersReducedMotion() && window.innerHeight >= MIN_HEIGHT && !document.querySelector('dialog[open]');
+    return !prefersReducedMotion()
+      && window.innerHeight >= MIN_HEIGHT
+      && !document.querySelector('dialog[open]')
+      && (window.visualViewport?.scale ?? 1) <= 1.01;
   }
 
   private readonly onWheel = (event: WheelEvent) => {
@@ -107,8 +110,9 @@ export class SectionPager {
   };
 
   private readonly onTouchStart = (event: TouchEvent) => {
+    const point = event.touches[0];
     this.touch = event.touches.length === 1
-      ? { startY: event.touches[0].clientY, lastY: event.touches[0].clientY, mode: null }
+      ? { startX: point.clientX, startY: point.clientY, lastY: point.clientY, mode: null }
       : null;
   };
 
@@ -132,10 +136,9 @@ export class SectionPager {
       return;
     }
     touch.lastY = event.touches[0].clientY;
-    const distance = touch.startY - touch.lastY;
-    if (!touch.mode && Math.abs(distance) > TOUCH_SLOP) {
-      touch.mode = this.canScrollInside(Math.sign(distance)) ? 'native' : 'page';
-    }
+    // 最初の動きで止めないと、ブラウザがスクロールを始め、指を離したあとも慣性で何画面も進みます。
+    // そのため、縦の動きは最初から止め、指を離したときに 1 か所だけ移動します。
+    touch.mode ??= Math.abs(event.touches[0].clientX - touch.startX) > Math.abs(touch.startY - touch.lastY) ? 'native' : 'page';
     if (touch.mode === 'page') {
       event.preventDefault();
     }
@@ -149,7 +152,7 @@ export class SectionPager {
     }
     const distance = touch.startY - (event.changedTouches[0]?.clientY ?? touch.lastY);
     if (Math.abs(distance) >= SWIPE) {
-      this.step(Math.sign(distance));
+      this.swipeTo(Math.sign(distance));
     }
   };
 
@@ -228,6 +231,25 @@ export class SectionPager {
     }
     if (target !== undefined) {
       this.animateTo(Math.min(target, this.maxScroll()));
+    }
+  }
+
+  // 指では、画面より高いセクションの中も含めて、1 画面以内の次の止まり位置へ移動します。
+  private swipeTo(direction: number) {
+    const y = window.scrollY;
+    const height = window.innerHeight;
+    const max = this.maxScroll();
+    const stops = [max];
+    for (const section of this.sections()) {
+      const last = section.offsetTop + section.offsetHeight - height;
+      for (let stop = section.offsetTop; stop < last; stop += height) {
+        stops.push(stop);
+      }
+      stops.push(Math.max(section.offsetTop, last));
+    }
+    const ahead = stops.map(stop => Math.min(stop, max)).filter(stop => direction > 0 ? stop > y + 2 : stop < y - 2);
+    if (ahead.length) {
+      this.animateTo(direction > 0 ? Math.min(...ahead) : Math.max(...ahead));
     }
   }
 

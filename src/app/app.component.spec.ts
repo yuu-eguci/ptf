@@ -12,7 +12,7 @@ describe('AppComponent', () => {
       imports: [RouterModule],
       providers: [provideRouter([
         { path: 'journey', component: PageComponent },
-        { path: 'v1/engineering', component: PageComponent },
+        { path: 'engineering', component: PageComponent },
       ])],
       declarations: [AppComponent],
       schemas: [NO_ERRORS_SCHEMA],
@@ -43,9 +43,9 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     expect(skip()).toBe('/journey#main');
 
-    await router.navigateByUrl('/v1/engineering?x=1');
+    await router.navigateByUrl('/engineering?x=1');
     fixture.detectChanges();
-    expect(skip()).toBe('/v1/engineering#main');
+    expect(skip()).toBe('/engineering#main');
   });
 
   it('全ページに「トップへ戻る」ボタンを置きます', () => {
@@ -54,11 +54,11 @@ describe('AppComponent', () => {
     expect(fixture.nativeElement.querySelector('app-back-to-top')).not.toBeNull();
   });
 
-  it('外部リンクは新しいタブで安全に開きます', () => {
+  it('フッターには著作権の表示だけを置き、テンプレートのクレジットは出しません', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const external: HTMLAnchorElement = fixture.nativeElement.querySelector('footer a[href^="https://colorlib.com"]');
-    expect(external.target).toBe('_blank');
-    expect(external.rel).toContain('noopener');
+    const footer: HTMLElement = fixture.nativeElement.querySelector('footer');
+    expect(footer.textContent.trim()).toBe(`© ${new Date().getFullYear()} Yuu Eguci. All rights reserved.`);
+    expect(footer.querySelector('a')).toBeNull();
   });
 });

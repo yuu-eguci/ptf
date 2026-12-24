@@ -1,8 +1,6 @@
 // build 済みの index.html から、GitHub Pages で直接開かれる HTML を作ります。
 // - 404.html: トップ以外への直接アクセスで使う SPA フォールバックです。トップ専用の画像 preload を除きます。
-// - v1.html: /v1 への直接アクセスで使います。v1 のトップは index.html と同じヒーロー画像なので、preload を残します。
-// - v2.html: 以前の /v2 への直接アクセスで使います。トップ (/) へ移るので、preload を残します。
-// どの版の CSS を読むかは、index.html のスクリプトが URL から選びます。
+// - v1.html と v2.html: 以前の URL (/v1 と /v2) への直接アクセスで使います。トップ (/) へ移るので、preload を残します。
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
