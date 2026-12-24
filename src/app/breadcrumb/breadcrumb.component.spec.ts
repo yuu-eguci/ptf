@@ -26,6 +26,6 @@ describe('BreadcrumbComponent', () => {
 
   it('Index へ戻るリンクは href を持ちます', () => {
     const link: HTMLAnchorElement = fixture.nativeElement.querySelector('.breadcrumb a');
-    expect(link.getAttribute('href')).toBe('/');
+    expect(link.getAttribute('href')).toBe('/v1');
   });
 });

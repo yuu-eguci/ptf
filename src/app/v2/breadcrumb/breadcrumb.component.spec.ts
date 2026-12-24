@@ -31,7 +31,7 @@ describe('V2BreadcrumbComponent', () => {
 
   it('Index へ戻るリンクは href を持ち、現在地を aria-current で示します', () => {
     const link: HTMLAnchorElement = root.querySelector('.breadcrumb a');
-    expect(link.getAttribute('href')).toBe('/v2');
+    expect(link.getAttribute('href')).toBe('/');
     expect(root.querySelector('.breadcrumb [aria-current="page"]').textContent).toContain('Artworks');
   });
 

@@ -11,8 +11,8 @@ describe('AppComponent', () => {
     await TestBed.configureTestingModule({
       imports: [RouterModule],
       providers: [provideRouter([
-        { path: 'engineering', component: PageComponent },
-        { path: 'v2/journey', component: PageComponent },
+        { path: 'journey', component: PageComponent },
+        { path: 'v1/engineering', component: PageComponent },
       ])],
       declarations: [AppComponent],
       schemas: [NO_ERRORS_SCHEMA],
@@ -34,18 +34,18 @@ describe('AppComponent', () => {
     expect(fixture.nativeElement.querySelector('main#main')).not.toBeNull();
   });
 
-  it('v2 のページでは、スキップリンクで v1 へ移らず、同じページの本文へ進みます', async () => {
+  it('スキップリンクは、トップへ移らず、いまのページの本文へ進みます', async () => {
     const fixture = TestBed.createComponent(AppComponent);
     const router = TestBed.inject(Router);
     const skip = () => fixture.nativeElement.querySelector('a.skip-link').getAttribute('href');
 
-    await router.navigateByUrl('/v2/journey#main');
+    await router.navigateByUrl('/journey#main');
     fixture.detectChanges();
-    expect(skip()).toBe('/v2/journey#main');
+    expect(skip()).toBe('/journey#main');
 
-    await router.navigateByUrl('/engineering');
+    await router.navigateByUrl('/v1/engineering?x=1');
     fixture.detectChanges();
-    expect(skip()).toBe('#main');
+    expect(skip()).toBe('/v1/engineering#main');
   });
 
   it('全ページに「トップへ戻る」ボタンを置きます', () => {

@@ -27,7 +27,7 @@ describe('IndexItemComponent', () => {
 
   it('カード全体が対象ページへのリンクになります', () => {
     const link: HTMLAnchorElement = fixture.nativeElement.querySelector('a');
-    expect(link.getAttribute('href')).toBe('/engineering');
+    expect(link.getAttribute('href')).toBe('/v1/engineering');
     expect(link.querySelector('h2').textContent).toContain('Engineering');
   });
 

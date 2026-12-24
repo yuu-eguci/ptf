@@ -2,13 +2,13 @@ import { DOCUMENT, inject, Injectable } from '@angular/core';
 import { CanActivateFn, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 
-// v1 (今までのサイト) と v2 (/v2 の新しいデザイン) は、CSS を別々のファイル (v1.css と v2.css) に分けています。
+// v1 (/v1 の下の以前のデザイン) と v2 (それ以外のメインのデザイン) は、CSS を別々のファイル (v1.css と v2.css) に分けています。
 // 一方の CSS がもう一方の画面に効かないよう、いま表示している側の CSS だけを効かせます。
 // 最初に読む CSS は src/index.html のスクリプトが URL から選びます。判定は themeOf と同じにします。
 export type Theme = 'v1' | 'v2';
 
 export function themeOf(url: string): Theme {
-  return /^\/v2(?:[/?#]|$)/.test(url) ? 'v2' : 'v1';
+  return /^\/v1(?:[/?#]|$)/.test(url) ? 'v1' : 'v2';
 }
 
 @Injectable({ providedIn: 'root' })

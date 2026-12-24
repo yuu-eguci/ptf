@@ -35,14 +35,14 @@ describe('ルーティング', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   const pages: [string, Type<unknown>][] = [
-    ['/', IndexPageComponent],
-    ['/engineering', EngineeringPageComponent],
-    ['/artworks', ArtworksPageComponent],
-    ['/journey', JourneyPageComponent],
-    ['/v2', V2IndexPageComponent],
-    ['/v2/engineering', V2EngineeringPageComponent],
-    ['/v2/artworks', V2ArtworksPageComponent],
-    ['/v2/journey', V2JourneyPageComponent],
+    ['/', V2IndexPageComponent],
+    ['/artworks', V2ArtworksPageComponent],
+    ['/journey', V2JourneyPageComponent],
+    ['/engineering', V2EngineeringPageComponent],
+    ['/v1', IndexPageComponent],
+    ['/v1/artworks', ArtworksPageComponent],
+    ['/v1/journey', JourneyPageComponent],
+    ['/v1/engineering', EngineeringPageComponent],
   ];
 
   it.each(pages)('%s では、その版のページを出します', async (url, component) => {
@@ -50,26 +50,48 @@ describe('ルーティング', () => {
   });
 
   it('v1 と v2 を行き来するときは、行き先の版の CSS を読み終えてから移動します', async () => {
-    await harness.navigateByUrl('/engineering');
+    await harness.navigateByUrl('/v1/engineering');
+    await harness.navigateByUrl('/v1');
     await harness.navigateByUrl('/');
-    await harness.navigateByUrl('/v2');
-    await harness.navigateByUrl('/v2/artworks');
-    await harness.navigateByUrl('/journey');
+    await harness.navigateByUrl('/artworks');
+    await harness.navigateByUrl('/v1/journey');
     // 同じ版の中の移動では、読み直しません。
     expect(load.mock.calls.map(([theme]) => theme)).toEqual(['v1', 'v2', 'v1']);
   });
 
-  it('v2 のトップは、セクションの位置 (#artworks など) 付きでも開けます', async () => {
-    await harness.navigateByUrl('/v2#artworks');
-    expect(TestBed.inject(Router).url).toBe('/v2#artworks');
+  it('トップは、セクションの位置 (#artworks など) 付きでも開けます', async () => {
+    await harness.navigateByUrl('/#artworks');
+    expect(TestBed.inject(Router).url).toBe('/#artworks');
+  });
+
+  const legacy: [string, string, Type<unknown>][] = [
+    ['/v2', '/', V2IndexPageComponent],
+    ['/v2#journey', '/#journey', V2IndexPageComponent],
+    ['/v2/artworks', '/artworks', V2ArtworksPageComponent],
+    ['/v2/journey?from=bookmark#main', '/journey?from=bookmark#main', V2JourneyPageComponent],
+    ['/v2/engineering?a=1&b=2', '/engineering?a=1&b=2', V2EngineeringPageComponent],
+  ];
+
+  it.each(legacy)('以前の URL %s は、クエリと # を保ったまま %s へ移ります', async (from, to, component) => {
+    expect(await harness.navigateByUrl(from)).toBeInstanceOf(component);
+    expect(TestBed.inject(Router).url).toBe(to);
+  });
+
+  it.each([
+    ['/unknown', '/', V2IndexPageComponent],
+    ['/v2/unknown', '/', V2IndexPageComponent],
+    ['/v1/unknown', '/v1', IndexPageComponent],
+  ])('どこにも当たらない %s は %s へ移ります', async (from, to, component) => {
+    expect(await harness.navigateByUrl(from)).toBeInstanceOf(component);
+    expect(TestBed.inject(Router).url).toBe(to);
   });
 });
 
 describe('skipNeedlessTransition', () => {
-  const v1Index = [{ path: '' }, { path: '' }];
-  const v1Artworks = [{ path: '' }, { path: 'artworks' }];
-  const v2Index = [{ path: 'v2' }, { path: '' }];
-  const v2Artworks = [{ path: 'v2' }, { path: 'artworks' }];
+  const v1Index = [{ path: 'v1', data: { theme: 'v1' } }, { path: '' }];
+  const v1Artworks = [{ path: 'v1', data: { theme: 'v1' } }, { path: 'artworks' }];
+  const v2Index = [{ path: '', data: { theme: 'v2' } }, { path: '' }];
+  const v2Artworks = [{ path: '', data: { theme: 'v2' } }, { path: 'artworks' }];
 
   // ルートの設定を、親から子の順に並べた snapshot を作ります。
   function snapshot(configs: object[]) {

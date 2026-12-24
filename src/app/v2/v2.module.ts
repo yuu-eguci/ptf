@@ -13,12 +13,14 @@ import { V2IndexPageComponent } from './index-page/index-page.component';
 import { V2JourneyPageComponent } from './journey-page/journey-page.component';
 import { ParallaxDirective } from './motion/parallax.directive';
 
-// /v2 の下のページです。v1 だけを見る人には読み込ませないよう、/v2 へ来たときに読み込みます。
+// メインの (v2 の) ページです。/v1 だけを見る人には読み込ませないよう、遅延読み込みにします。
 const routes: Routes = [
   { path: '', component: V2IndexPageComponent },
   { path: 'engineering', component: V2EngineeringPageComponent },
   { path: 'artworks', component: V2ArtworksPageComponent },
   { path: 'journey', component: V2JourneyPageComponent },
+  // どこにも当たらない URL は、トップへ移します。
+  { path: '**', redirectTo: '' },
 ];
 
 @NgModule({

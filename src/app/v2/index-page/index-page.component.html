@@ -11,7 +11,7 @@
                     headingId="artworks-title"
                     contentTitle="Artworks"
                     contentDescription="I write, I draw, I paint, I create and I develop"
-                    contentUrl="/v2/artworks"
+                    contentUrl="artworks"
                     imageUrl="/assets/img/bg-img/page-header-2.webp">
     </app-v2-index-item>
   </section>
@@ -21,7 +21,7 @@
                     headingId="journey-title"
                     contentTitle="Homeless journey"
                     contentDescription="Have you ever seen people who travel homeless?"
-                    contentUrl="/v2/journey"
+                    contentUrl="journey"
                     imageUrl="/assets/img/bg-img/page-header-3.webp">
     </app-v2-index-item>
   </section>
@@ -31,7 +31,7 @@
                     headingId="engineering-title"
                     contentTitle="Engineering"
                     contentDescription="Skills, development flow and projects as a full stack web developer"
-                    contentUrl="/v2/engineering"
+                    contentUrl="engineering"
                     imageUrl="/assets/img/bg-img/page-header-1.webp">
     </app-v2-index-item>
   </section>
@@ -45,7 +45,7 @@
   <ul>
     @for (section of sections; track section.id) {
       <li>
-        <a [href]="'/v2#' + section.id"
+        <a [href]="'/#' + section.id"
            [attr.aria-current]="active() === section.id ? 'true' : null"
            (click)="goTo($event, section.id)">
           <span class="section-nav__label">{{ section.label }}</span>

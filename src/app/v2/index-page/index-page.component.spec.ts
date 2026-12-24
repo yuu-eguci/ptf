@@ -19,7 +19,7 @@ describe('V2IndexPageComponent', () => {
   const centerObserver = () => FakeIntersectionObserver.instances.find(o => o.options.rootMargin === '-50% 0px -50% 0px');
   const presenceObserver = () => FakeIntersectionObserver.instances.find(o => o.options.rootMargin === undefined);
   const section = (id: string): HTMLElement => root.querySelector(`#${id}`);
-  const navLink = (id: string): HTMLAnchorElement => root.querySelector(`.section-nav a[href="/v2#${id}"]`);
+  const navLink = (id: string): HTMLAnchorElement => root.querySelector(`.section-nav a[href="/#${id}"]`);
 
   beforeEach(async () => {
     FakeIntersectionObserver.instances = [];
@@ -51,9 +51,9 @@ describe('V2IndexPageComponent', () => {
 
   it('各コンテンツを Artworks、Homeless journey、Engineering の順に、通し番号とリンクと説明文を付けて出します', () => {
     const contents = [
-      ['artworks', '01', '/v2/artworks', 'Artworks', 'I write, I draw, I paint, I create and I develop'],
-      ['journey', '02', '/v2/journey', 'Homeless journey', 'Have you ever seen people who travel homeless?'],
-      ['engineering', '03', '/v2/engineering', 'Engineering', 'Skills, development flow and projects as a full stack web developer'],
+      ['artworks', '01', '/artworks', 'Artworks', 'I write, I draw, I paint, I create and I develop'],
+      ['journey', '02', '/journey', 'Homeless journey', 'Have you ever seen people who travel homeless?'],
+      ['engineering', '03', '/engineering', 'Engineering', 'Skills, development flow and projects as a full stack web developer'],
     ];
     contents.forEach(([id, number, href, title, description]) => {
       const item = section(id);
@@ -86,7 +86,7 @@ describe('V2IndexPageComponent', () => {
   it('セクションの目印を、各セクションへのリンクで出します', () => {
     const links: HTMLAnchorElement[] = Array.from(root.querySelectorAll('nav.section-nav a'));
     expect(root.querySelector('nav.section-nav').getAttribute('aria-label')).toBe('Sections');
-    expect(links.map(a => a.getAttribute('href'))).toEqual(SECTION_IDS.map(id => `/v2#${id}`));
+    expect(links.map(a => a.getAttribute('href'))).toEqual(SECTION_IDS.map(id => `/#${id}`));
     expect(links.map(a => a.textContent.trim())).toEqual(['I\'m Flexible', 'Artworks', 'Homeless journey', 'Engineering', 'Written by']);
   });
 
