@@ -58,3 +58,9 @@
   background-size: cover
   @media (max-width: 480px)
     background-image: var(--hero-image-mobile)
+
+// 連絡先のボタン (GitHub と Facebook) を横に並べ、狭い画面では折り返します。
+.hero-area__links
+  display: flex
+  flex-wrap: wrap
+  gap: 12px 16px

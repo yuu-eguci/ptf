@@ -13,9 +13,9 @@ export class V2HeaderAreaComponent {
   navItems = [
     // v2 の中だけを行き来します。v1 へのリンクは置きません。
     { page: 'index', path: '/v2', label: 'Index' },
-    { page: 'engineering', path: '/v2/engineering', label: 'Engineering' },
     { page: 'artworks', path: '/v2/artworks', label: 'Artworks' },
     { page: 'journey', path: '/v2/journey', label: 'Journey' },
+    { page: 'engineering', path: '/v2/engineering', label: 'Engineering' },
   ];
 
   menuOpen = false;

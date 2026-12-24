@@ -6,6 +6,7 @@ import { V2ArtworksPageComponent } from './artworks-page/artworks-page.component
 import { V2AuthorAreaComponent } from './author-area/author-area.component';
 import { V2BreadcrumbComponent } from './breadcrumb/breadcrumb.component';
 import { V2EngineeringPageComponent } from './engineering-page/engineering-page.component';
+import { V2GalleryComponent } from './gallery/gallery.component';
 import { V2HeaderAreaComponent } from './header-area/header-area.component';
 import { V2HeroAreaComponent } from './hero-area/hero-area.component';
 import { V2IndexItemComponent } from './index-item/index-item.component';
@@ -27,6 +28,7 @@ const routes: Routes = [
     V2AuthorAreaComponent,
     V2BreadcrumbComponent,
     V2EngineeringPageComponent,
+    V2GalleryComponent,
     V2HeaderAreaComponent,
     V2HeroAreaComponent,
     V2IndexItemComponent,
