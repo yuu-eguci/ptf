@@ -1,7 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { V2GalleryComponent } from '../gallery/gallery.component';
-import { FakeIntersectionObserver, stubMedia } from '../motion/testing';
 import { GalleryItemComponent } from '../../gallery-item/gallery-item.component';
 import { ImageViewerComponent } from '../../image-viewer/image-viewer.component';
 import { expectLinksOpenViewer } from '../../image-viewer/testing';
@@ -13,30 +11,32 @@ describe('V2ArtworksPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [V2ArtworksPageComponent, GalleryItemComponent, ImageViewerComponent, V2GalleryComponent],
+      declarations: [V2ArtworksPageComponent, GalleryItemComponent, ImageViewerComponent],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   });
 
   beforeEach(() => {
-    vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
-    stubMedia({});
     fixture = TestBed.createComponent(V2ArtworksPageComponent);
     fixture.detectChanges();
   });
 
-  afterEach(() => {
-    fixture.destroy();
-    vi.unstubAllGlobals();
-  });
-
-  it('ページの紹介のあとに、全 56 枚の絵を順に 1 枚ずつのセクションで並べます', () => {
-    const imgs: HTMLImageElement[] = Array.from(fixture.nativeElement.querySelectorAll('.gallery-slide img'));
+  it('全 56 枚の画像を、元の順と alt のまま一覧 (ギャラリー) に並べます', () => {
+    const imgs: HTMLImageElement[] = Array.from(fixture.nativeElement.querySelectorAll('.gallery-grid .gallery-grid-item img'));
     expect(imgs.map(img => img.getAttribute('src'))).toEqual(Array.from({ length: 56 }, (_, i) => `/assets/img/art-img/${i}.webp`));
     expect(imgs.map(img => img.getAttribute('alt'))).toEqual(Array.from({ length: 56 }, (_, i) => `Artwork ${i + 1}`));
-    const intro: HTMLElement = fixture.nativeElement.querySelector('app-v2-gallery .sections > section.gallery-intro');
-    expect(intro.querySelector('h2').textContent).toBe('Things');
-    expect(intro.textContent).toContain('I draw with a ballpoint pen.');
+    expect(imgs.every(img => img.getAttribute('loading') === 'lazy')).toBe(true);
+  });
+
+  it('一覧は普通にスクロールし、ホイールを 1 画面ずつの移動に使いません', () => {
+    const wheel = new WheelEvent('wheel', { deltaY: 100, cancelable: true });
+    window.dispatchEvent(wheel);
+    expect(wheel.defaultPrevented).toBe(false);
+    expect(document.documentElement.classList.contains('has-sections')).toBe(false);
+  });
+
+  it('ページの下に作者のカードを置きます', () => {
+    expect(fixture.nativeElement.querySelector('app-v2-author-area')).not.toBeNull();
   });
 
   it('すべての画像を、ページの並び順のまま全画面表示で開きます', () => {

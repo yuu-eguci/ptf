@@ -444,8 +444,6 @@ html:has(dialog[open])
       transition-duration: 900ms
     .index-item__number span
       transition: transform 1000ms var(--ease-in-out) 500ms
-    .gallery-slide__figure
-      transition: transform 900ms var(--ease-out), opacity 700ms var(--ease-out)
 
   .sections.is-ready .section:not(.is-seen)
     .reveal
@@ -461,9 +459,6 @@ html:has(dialog[open])
     .index-item__number span
       transform: translateY(105%)
       transition: none
-    .gallery-slide__figure
-      opacity: 0
-      transform: translateY(48px) scale(0.96)
 
 // 文字は左の枠の外から入ってくるので、左の枠の外を見せないようにします。
 .hero-area__text,
@@ -585,10 +580,6 @@ html:has(dialog[open])
       display: block
       width: 100%
       height: auto
-    // 拡大すると端が切れるので、ギャラリーでは画像を拡大しません。
-    &:hover img,
-    &:focus-visible img
-      transform: none
       aspect-ratio: 800 / 530
       object-fit: cover
       transition: transform 600ms var(--ease-out)
@@ -622,96 +613,37 @@ html:has(dialog[open])
   background-color: var(--color-bg)
   border-radius: 999px
 
-// ---------------------------------------------------------------
-// ギャラリー (/v2/artworks と /v2/journey): 1 枚ずつ全画面のセクションで見せます
-// ---------------------------------------------------------------
+// 画像を左から右、上から下へ、元の順のまま格子状に並べます。
+// 画像はすべて同じ縦横比 (4:3) なので、石積みにせず行をそろえます。
+.gallery-grid
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr))
+  gap: 20px
+  max-width: 1600px
+  margin: 0 auto
+  padding: clamp(48px, 6vw, 80px) var(--gutter) 0
+  // 狭い画面でも 2 列にして、何枚かを一度に見渡せるようにします。
+  @media (max-width: 600px)
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    gap: 12px
+  // 絵や写真は切り取らずに見せるので、一覧では画像を拡大しません。
+  .portfolio-img:hover img,
+  .portfolio-img:focus-visible img
+    transform: none
 
-.gallery-intro .content-section
-  width: 100%
-  padding: 0
+// 一覧の画像は、スクロールして画面に入るときに下からふわりと現れます。
+// スクロールに合わせて CSS だけで動かし、スクロールそのものには手を加えません。
+@supports (animation-timeline: view())
+  @media (prefers-reduced-motion: no-preference)
+    .gallery-grid-item
+      animation: gallery-item-in linear both
+      animation-timeline: view()
+      animation-range: entry 0% entry 80%
 
-.gallery-slide
-  justify-content: center
-  @media (max-width: 900px)
-    align-items: center
-
-.gallery-slide__figure
-  display: flex
-  flex-direction: column
-  align-items: center
-  gap: 18px
-  width: 100%
-  margin: 0
-  // 画像は縦横比のまま、画面に収まる最大の大きさで見せます。
-  --slide-image-height: min(calc(100svh - var(--header-height) - 150px), 920px)
-  @media (max-width: 900px)
-    // 右端の進み具合の表示と重ならないよう、左右に余白を取ります。
-    padding-inline: 36px
-    --slide-image-height: min(calc(100svh - var(--header-height) - 130px), 760px)
-  // 画像のリンクを包む app-gallery-item を全幅にし、リンクの幅の基準にして中央へ置きます。
-  app-gallery-item
-    display: flex
-    justify-content: center
-    width: 100%
-  // 絵や写真は切り取らず、 img の width と height の比 (4:3) のまま幅を決めます。
-  .portfolio-img
-    width: min(100%, calc(var(--slide-image-height) * 4 / 3))
-    background-color: transparent
-    filter: drop-shadow(0 32px 40px rgba(35, 37, 48, 0.28))
-    img
-      display: block
-      width: 100%
-      height: auto
-
-.gallery-slide__count
-  font-size: 14px
-  font-weight: 500
-  letter-spacing: 0.12em
-  span
-    margin-right: 4px
-    font-size: 28px
-    font-weight: 700
-    letter-spacing: 0.02em
-    color: var(--color-accent-2)
-
-// 画面の端に、何枚目かと進み具合を出します。画像のセクションにいる間だけ見せます。
-.gallery-progress
-  position: fixed
-  top: 50%
-  left: 18px
-  z-index: 90
-  display: flex
-  flex-direction: column
-  align-items: center
-  gap: 12px
-  font-size: 12px
-  font-weight: 600
-  letter-spacing: 0.08em
-  writing-mode: vertical-rl
-  opacity: 0
-  transform: translateY(-50%)
-  transition: opacity 400ms
-  pointer-events: none
-  &.is-visible
-    opacity: 1
-  @media (max-width: 900px)
-    left: auto
-    right: 6px
-
-.gallery-progress__track
-  position: relative
-  width: 3px
-  height: 120px
-  overflow: hidden
-  border-radius: 3px
-  background-color: var(--color-surface)
-
-.gallery-progress__bar
-  position: absolute
-  inset: 0
-  background-color: var(--color-accent)
-  transform-origin: top
-  transition: transform 400ms var(--ease-out)
+@keyframes gallery-item-in
+  from
+    opacity: 0
+    transform: translateY(40px)
 
 .portfolio-img
   position: relative
