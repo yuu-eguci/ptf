@@ -43,8 +43,8 @@ describe('SectionPager', () => {
     return event;
   }
 
-  function touch(type: string, clientY: number, touches = 1, cancelable = true) {
-    const list = Array.from({ length: touches }, () => ({ clientX: 10, clientY }));
+  function touch(type: string, clientY: number, touches = 1, cancelable = true, clientX = 10) {
+    const list = Array.from({ length: touches }, () => ({ clientX, clientY }));
     const event = new Event(type, { cancelable, bubbles: true });
     Object.assign(event, { touches: type === 'touchend' ? [] : list, changedTouches: list });
     window.dispatchEvent(event);
@@ -234,11 +234,55 @@ describe('SectionPager', () => {
     expect(frames.pending).toBe(0);
   });
 
-  it('画面より高いセクションでは、指でも中を普通にスクロールできます', () => {
+  it('指が動き始めた最初の動きから止め、ブラウザのスクロールと慣性を始めさせません', () => {
+    touch('touchstart', 600);
+    expect(touch('touchmove', 598).defaultPrevented).toBe(true);
+    touch('touchend', 598);
+  });
+
+  it('画面より高いセクションでは、指の 1 回のスワイプで、下端までなめらかに移動します', () => {
     layout([800, 1400, 800]);
     y = 800;
-    const moves = swipe(600, 450);
+    expect(swipe(600, 450).every(move => move.defaultPrevented)).toBe(true);
+    finish();
+    expect(y).toBe(800 + 1400 - VIEWPORT);
+
+    swipe(600, 450);
+    finish();
+    expect(y).toBe(2200);
+
+    swipe(300, 450);
+    finish();
+    expect(y).toBe(800 + 1400 - VIEWPORT);
+
+    swipe(300, 450);
+    finish();
+    expect(y).toBe(800);
+  });
+
+  it('とても高いセクションでも、指の 1 回のスワイプでは 1 画面より多く進みません', () => {
+    layout([800, 3000, 800]);
+    const stops: number[] = [];
+    for (let i = 0; i < 5; i++) {
+      swipe(600, 450);
+      finish();
+      stops.push(y);
+    }
+    expect(stops).toEqual([800, 1600, 2400, 3000, 3800]);
+  });
+
+  it('横向きの指の動きには手を出しません', () => {
+    touch('touchstart', 600, 1, true, 10);
+    expect(touch('touchmove', 597, 1, true, 80).defaultPrevented).toBe(false);
+    touch('touchend', 560, 1, true, 200);
+    expect(frames.pending).toBe(0);
+  });
+
+  it('ピンチで拡大している間は、指でもホイールでも普通のスクロールのままにします', () => {
+    vi.stubGlobal('visualViewport', { scale: 2 });
+    const moves = swipe(600, 300);
     expect(moves.some(move => move.defaultPrevented)).toBe(false);
+    expect(wheel(100).defaultPrevented).toBe(false);
     expect(frames.pending).toBe(0);
   });
 
@@ -280,6 +324,16 @@ describe('SectionPager', () => {
     expect(y).toBe(820);
     vi.advanceTimersByTime(RESIZE_DELAY);
     expect(y).toBe(800);
+    vi.useRealTimers();
+  });
+
+  it('指が画面に触れている間 (ブラウザのツールバーが伸び縮みする間) は、先頭にそろえません', () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    y = 820;
+    touch('touchstart', 600);
+    window.dispatchEvent(new Event('resize'));
+    vi.advanceTimersByTime(RESIZE_DELAY);
+    expect(y).toBe(820);
     vi.useRealTimers();
   });
 

@@ -6,7 +6,7 @@ import { ImageViewerComponent } from './image-viewer/image-viewer.component';
 import { ProjectComponent } from './project/project.component';
 import { SkillBadgesComponent } from './skill-badges/skill-badges.component';
 
-// v1 と v2 の両方のページで使う部品です。見た目は、それぞれの版の CSS で付けます。
+// 複数のページで使う部品です。見た目は src/styles-v2.sass で付けます。
 @NgModule({
   imports: [CommonModule],
   declarations: [GalleryItemComponent, ImageViewerComponent, ProjectComponent, SkillBadgesComponent],

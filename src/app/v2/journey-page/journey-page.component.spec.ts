@@ -28,6 +28,12 @@ describe('V2JourneyPageComponent', () => {
     expect(imgs.every(img => img.getAttribute('loading') === 'lazy')).toBe(true);
   });
 
+  it('写真はどれも 4:3 なので、寸法 (600x450) を指定し、一覧のマスも 4:3 のままにします', () => {
+    const imgs: HTMLImageElement[] = Array.from(fixture.nativeElement.querySelectorAll('.gallery-grid img'));
+    expect(imgs.every(img => img.getAttribute('width') === '600' && img.getAttribute('height') === '450')).toBe(true);
+    expect(fixture.nativeElement.querySelector('.gallery-grid').classList).not.toContain('gallery-grid--square');
+  });
+
   it('一覧は普通にスクロールし、ホイールを 1 画面ずつの移動に使いません', () => {
     const wheel = new WheelEvent('wheel', { deltaY: 100, cancelable: true });
     window.dispatchEvent(wheel);

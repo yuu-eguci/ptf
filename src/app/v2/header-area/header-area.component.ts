@@ -11,7 +11,6 @@ export class V2HeaderAreaComponent {
   @ViewChild('menu', { static: true }) private menu: ElementRef<HTMLDialogElement>;
 
   navItems = [
-    // v2 の中だけを行き来します。v1 へのリンクは置きません。
     { page: 'index', path: '/', label: 'Index' },
     { page: 'artworks', path: '/artworks', label: 'Artworks' },
     { page: 'journey', path: '/journey', label: 'Journey' },

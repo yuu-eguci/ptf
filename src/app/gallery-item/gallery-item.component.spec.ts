@@ -13,7 +13,7 @@ describe('GalleryItemComponent', () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(GalleryItemComponent);
-    Object.assign(fixture.componentInstance, { imgUrl: '/assets/img/art-img/3.webp', imgAlt: 'Artwork 4' });
+    Object.assign(fixture.componentInstance, { imgUrl: '/assets/img/art-img/3.webp', imgAlt: 'Artwork 4', imgWidth: 314, imgHeight: 447 });
     fixture.detectChanges();
   });
 
@@ -23,10 +23,10 @@ describe('GalleryItemComponent', () => {
     expect(img.getAttribute('loading')).toBe('lazy');
   });
 
-  it('読み込み前でも枠の高さが決まるよう、画像の寸法 (600x450) を指定します', () => {
+  it('読み込み前でも縦横比が決まるよう、画像ごとの寸法を指定します', () => {
     const img: HTMLImageElement = fixture.nativeElement.querySelector('img');
-    expect(img.getAttribute('width')).toBe('600');
-    expect(img.getAttribute('height')).toBe('450');
+    expect(img.getAttribute('width')).toBe('314');
+    expect(img.getAttribute('height')).toBe('447');
   });
 
   it('画像タイル全体が拡大表示リンクになり、読み上げ用のラベルを持ちます', () => {
