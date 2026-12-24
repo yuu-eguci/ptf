@@ -14,12 +14,12 @@ export class HeaderAreaComponent implements OnInit {
   @Input() currentPage = '';
 
   navItems = [
-    { page: 'index', path: '/', label: 'Index', icon: 'fas fa-home' },
-    { page: 'engineering', path: '/engineering', label: 'Engineering', icon: 'fas fa-code' },
-    { page: 'artworks', path: '/artworks', label: 'Artworks', icon: 'fas fa-palette' },
-    { page: 'journey', path: '/journey', label: 'Journey', icon: 'fas fa-motorcycle' },
-    // 新しいデザインのサイト (/v2) への入り口です。
-    { page: 'v2', path: '/v2', label: 'v2', icon: '' },
+    { page: 'index', path: '/v1', label: 'Index', icon: 'fas fa-home' },
+    { page: 'engineering', path: '/v1/engineering', label: 'Engineering', icon: 'fas fa-code' },
+    { page: 'artworks', path: '/v1/artworks', label: 'Artworks', icon: 'fas fa-palette' },
+    { page: 'journey', path: '/v1/journey', label: 'Journey', icon: 'fas fa-motorcycle' },
+    // メインの新しいデザインのサイト (/) への入り口です。
+    { page: 'v2', path: '/', label: 'v2', icon: '' },
   ];
 
   menuOpen = false;

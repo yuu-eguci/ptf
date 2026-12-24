@@ -5,15 +5,16 @@ import { Subject } from 'rxjs';
 import { ThemeStylesheets, themeOf } from './theme';
 
 describe('themeOf', () => {
-  it('/v2 とその下の URL は v2 、それ以外は v1 です', () => {
-    expect(themeOf('/v2')).toBe('v2');
-    expect(themeOf('/v2/engineering')).toBe('v2');
-    expect(themeOf('/v2#artworks')).toBe('v2');
-    expect(themeOf('/v2?x=1')).toBe('v2');
-    expect(themeOf('/')).toBe('v1');
-    expect(themeOf('/engineering')).toBe('v1');
-    expect(themeOf('/#artworks')).toBe('v1');
-    expect(themeOf('/v20')).toBe('v1');
+  it('/v1 とその下の URL は v1 、それ以外は v2 です', () => {
+    expect(themeOf('/v1')).toBe('v1');
+    expect(themeOf('/v1/engineering')).toBe('v1');
+    expect(themeOf('/v1#main')).toBe('v1');
+    expect(themeOf('/v1?x=1')).toBe('v1');
+    expect(themeOf('/')).toBe('v2');
+    expect(themeOf('/artworks')).toBe('v2');
+    expect(themeOf('/#artworks')).toBe('v2');
+    expect(themeOf('/v2/journey')).toBe('v2');
+    expect(themeOf('/v10')).toBe('v2');
   });
 });
 
@@ -69,11 +70,11 @@ describe('ThemeStylesheets', () => {
 
   it('移動が終わったら、行き先の CSS だけを効かせます', () => {
     stylesheets.load('v2');
-    events.next(new NavigationEnd(1, '/v2', '/v2'));
+    events.next(new NavigationEnd(1, '/v2', '/'));
     expect(link('v2')!.media).toBe('all');
     expect(link('v1')!.media).toBe('not all');
 
-    events.next(new NavigationEnd(2, '/engineering', '/engineering'));
+    events.next(new NavigationEnd(2, '/v1/engineering', '/v1/engineering'));
     expect(link('v1')!.media).toBe('all');
     expect(link('v2')!.media).toBe('not all');
   });

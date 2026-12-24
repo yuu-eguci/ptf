@@ -23,7 +23,7 @@ describe('HeaderAreaComponent', () => {
   it('全ページへのナビゲーションを href 付きのリンクで出します', () => {
     const links: HTMLAnchorElement[] = Array.from(fixture.nativeElement.querySelectorAll('#nav a[href]'));
     const hrefs = links.map(a => a.getAttribute('href'));
-    expect(hrefs).toEqual(['/', '/engineering', '/artworks', '/journey', '/v2']);
+    expect(hrefs).toEqual(['/v1', '/v1/engineering', '/v1/artworks', '/v1/journey', '/']);
   });
 
   it('メニューの最後に v2 へのリンクを 1 つだけ出します', () => {
@@ -31,14 +31,14 @@ describe('HeaderAreaComponent', () => {
     const v2 = links.filter(a => a.textContent.trim() === 'v2');
     expect(v2.length).toBe(1);
     expect(v2[0]).toBe(links.at(-1));
-    expect(v2[0].getAttribute('href')).toBe('/v2');
+    expect(v2[0].getAttribute('href')).toBe('/');
     expect(v2[0].querySelector('i')).toBeNull();
   });
 
   it('現在のページを aria-current で示します', () => {
     const current: HTMLAnchorElement[] = Array.from(fixture.nativeElement.querySelectorAll('nav a[aria-current="page"]'));
     expect(current.length).toBe(1);
-    expect(current[0].getAttribute('href')).toBe('/engineering');
+    expect(current[0].getAttribute('href')).toBe('/v1/engineering');
   });
 
   it('メニュー開閉ボタンは button 要素で aria-expanded を持ちます', () => {

@@ -33,26 +33,26 @@ describe('V2HeaderAreaComponent', () => {
   });
 
   it('作者名から v2 のトップへ戻れます', () => {
-    expect(root.querySelector('a.brand').getAttribute('href')).toBe('/v2');
+    expect(root.querySelector('a.brand').getAttribute('href')).toBe('/');
     expect(root.querySelector('a.brand').textContent.trim()).toBe('Yuu Eguci');
   });
 
   it('全ページへのナビゲーションを href 付きのリンクで出します', () => {
     const links: HTMLAnchorElement[] = Array.from(dialog.querySelectorAll('nav a[href]'));
-    expect(links.map(a => a.getAttribute('href'))).toEqual(['/v2', '/v2/artworks', '/v2/journey', '/v2/engineering']);
+    expect(links.map(a => a.getAttribute('href'))).toEqual(['/', '/artworks', '/journey', '/engineering']);
     expect(links.map(a => a.textContent.trim())).toEqual(['Index', 'Artworks', 'Journey', 'Engineering']);
   });
 
-  it('v1 へのリンクは置きません。リンクはすべて v2 の中へ向かいます', () => {
+  it('v1 へのリンクは置きません。リンクはすべてメインの (v2 の) ページへ向かいます', () => {
     const hrefs = Array.from(root.querySelectorAll('a'), a => a.getAttribute('href'));
     expect(hrefs.length).toBe(6);
-    hrefs.forEach(href => expect(href).toMatch(/^\/v2(\/|$)/));
+    hrefs.forEach(href => expect(href).toMatch(/^\/(artworks|journey|engineering)?$/));
   });
 
   it('現在のページを aria-current で示します', () => {
     const current: HTMLAnchorElement[] = Array.from(root.querySelectorAll('nav a[aria-current="page"]'));
     expect(current.length).toBe(1);
-    expect(current[0].getAttribute('href')).toBe('/v2/engineering');
+    expect(current[0].getAttribute('href')).toBe('/engineering');
   });
 
   it('メニューのボタンは、閉じた状態の aria-expanded とラベルを持ちます', () => {
@@ -90,7 +90,7 @@ describe('V2HeaderAreaComponent', () => {
 
   it('メニューのリンクを選ぶとメニューを閉じます', () => {
     toggler.click();
-    const link = dialog.querySelector<HTMLAnchorElement>('nav a[href="/v2/artworks"]');
+    const link = dialog.querySelector<HTMLAnchorElement>('nav a[href="/artworks"]');
     link.addEventListener('click', event => event.preventDefault());
     link.click();
     fixture.detectChanges();

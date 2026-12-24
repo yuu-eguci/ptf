@@ -21,10 +21,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
   <script>
-    // v1 (今までのサイト) と v2 (/v2 の下) は CSS を分けています。URL に合う版の CSS だけを、描画の前に読みます。
+    // v1 (/v1 の下) と v2 (それ以外) は CSS を分けています。URL に合う版の CSS だけを、描画の前に読みます。
     // 判定は src/app/theme/theme.ts の themeOf と同じにします。
     (function () {
-      var theme = /^\/v2(\/|$)/.test(location.pathname) ? 'v2' : 'v1';
+      var theme = /^\/v1(\/|$)/.test(location.pathname) ? 'v1' : 'v2';
       document.write('<link rel="stylesheet" href="/' + theme + '.css" data-theme="' + theme + '">');
     })();
   </script>

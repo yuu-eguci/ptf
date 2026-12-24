@@ -21,7 +21,7 @@ describe('V2IndexItemComponent', () => {
       number: '01',
       contentTitle: 'Engineering',
       contentDescription: 'desc',
-      contentUrl: '/v2/engineering',
+      contentUrl: 'engineering',
       imageUrl: '/assets/img/bg-img/page-header-1.webp',
     });
     fixture.detectChanges();
@@ -33,7 +33,7 @@ describe('V2IndexItemComponent', () => {
     expect(root.textContent).toContain('desc');
     const links: HTMLAnchorElement[] = Array.from(root.querySelectorAll('a'));
     expect(links.length).toBe(1);
-    expect(links[0].getAttribute('href')).toBe('/v2/engineering');
+    expect(links[0].getAttribute('href')).toBe('/engineering');
     expect(links[0].textContent.replace(/\s+/g, ' ').trim()).toBe('View Engineering');
   });
 

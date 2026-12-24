@@ -1,5 +1,5 @@
 <header class="site-header" [class.is-scrolled]="scrolled">
-  <a class="brand" routerLink="/v2">Yuu Eguci</a>
+  <a class="brand" routerLink="/">Yuu Eguci</a>
   <button type="button"
           class="menu-toggle"
           aria-controls="site-menu"
@@ -12,7 +12,7 @@
 
 <dialog #menu id="site-menu" class="site-menu" aria-label="Menu" (close)="onMenuClose()">
   <div class="site-menu__bar">
-    <a class="brand" routerLink="/v2" (click)="closeMenu()">Yuu Eguci</a>
+    <a class="brand" routerLink="/" (click)="closeMenu()">Yuu Eguci</a>
     <button type="button" class="menu-close" aria-label="Close menu" (click)="closeMenu()">
       <span class="menu-icon menu-icon--close" aria-hidden="true"></span>
     </button>

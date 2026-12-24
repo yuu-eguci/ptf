@@ -1,6 +1,7 @@
-import { NgModule } from '@angular/core';
+import { inject, NgModule } from '@angular/core';
 import {
-  ActivatedRouteSnapshot, provideRouter, RouterModule, Routes, ViewTransitionInfo, withInMemoryScrolling, withViewTransitions,
+  ActivatedRouteSnapshot, provideRouter, RedirectFunction, Router, RouterModule, Routes, ViewTransitionInfo, withInMemoryScrolling,
+  withViewTransitions,
 } from '@angular/router';
 import { EngineeringPageComponent } from './engineering-page/engineering-page.component';
 import { ArtworksPageComponent } from './artworks-page/artworks-page.component';
@@ -10,17 +11,15 @@ import { themeGuard } from './theme/theme';
 import { prefersReducedMotion } from './v2/motion/motion';
 
 
-// v1 (今までのサイト) は今までの URL に、v2 (新しいデザイン) は /v2 の下に置きます。
+// 以前の v2 の URL (/v2 と /v2/artworks など) は、クエリと # を保ったまま /v2 を除いた URL へ移します。
+const withoutV2: RedirectFunction = ({ params, queryParams, fragment }) =>
+  inject(Router).createUrlTree(['/', ...(params['page'] ? [params['page']] : [])], { queryParams, fragment: fragment ?? undefined });
+
+// v2 (新しいデザイン) をメインとして / の下に、v1 (以前のデザイン) を予備として /v1 の下に置きます。
 // 版をまたいで移動するときは、行き先の版の CSS を読み終えてから移動します。
 export const routes: Routes = [
   {
-    path: 'v2',
-    canActivate: [themeGuard],
-    data: { theme: 'v2' },
-    loadChildren: () => import('./v2/v2.module').then(m => m.V2Module),
-  },
-  {
-    path: '',
+    path: 'v1',
     canActivate: [themeGuard],
     data: { theme: 'v1' },
     children: [
@@ -28,13 +27,22 @@ export const routes: Routes = [
       { path: 'engineering', component: EngineeringPageComponent },
       { path: 'artworks', component: ArtworksPageComponent },
       { path: 'journey', component: JourneyPageComponent },
+      { path: '**', redirectTo: '' },
     ],
+  },
+  { path: 'v2', pathMatch: 'full', redirectTo: withoutV2 },
+  { path: 'v2/:page', redirectTo: withoutV2 },
+  {
+    path: '',
+    canActivate: [themeGuard],
+    data: { theme: 'v2' },
+    loadChildren: () => import('./v2/v2.module').then(m => m.V2Module),
   },
 ];
 
 function isV2(snapshot: ActivatedRouteSnapshot | null) {
   for (; snapshot; snapshot = snapshot.firstChild) {
-    if (snapshot.routeConfig?.path === 'v2') {
+    if (snapshot.routeConfig?.data?.['theme'] === 'v2') {
       return true;
     }
   }
