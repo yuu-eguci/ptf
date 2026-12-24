@@ -16,10 +16,13 @@ describe('V2AuthorAreaComponent', () => {
     fixture.detectChanges();
   });
 
-  it('アイコンだけのリンクは読み上げ用のラベルを持ちます', () => {
-    const links: HTMLAnchorElement[] = Array.from(fixture.nativeElement.querySelectorAll('.author__links a'));
-    expect(links.length).toBe(4);
-    links.forEach(a => expect(a.getAttribute('aria-label')).toBeTruthy());
+  it('Facebook、GitHub、ブログへのリンクを、読み上げ用のラベル付きで出します。メールと Qiita は出しません', () => {
+    const links: HTMLAnchorElement[] = Array.from(fixture.nativeElement.querySelectorAll('a'));
+    expect(links.map(a => [a.getAttribute('aria-label'), a.getAttribute('href')])).toEqual([
+      ['Facebook', 'https://www.facebook.com/yuu.eguci'],
+      ['GitHub', 'https://github.com/yuu-eguci'],
+      ['Blog', 'https://www.mrrhp.com/'],
+    ]);
   });
 
   it('外部サイトへのリンクは新しいタブで安全に開きます', () => {

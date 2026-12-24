@@ -39,8 +39,8 @@ describe('V2HeaderAreaComponent', () => {
 
   it('全ページへのナビゲーションを href 付きのリンクで出します', () => {
     const links: HTMLAnchorElement[] = Array.from(dialog.querySelectorAll('nav a[href]'));
-    expect(links.map(a => a.getAttribute('href'))).toEqual(['/v2', '/v2/engineering', '/v2/artworks', '/v2/journey']);
-    expect(links.map(a => a.textContent.trim())).toEqual(['Index', 'Engineering', 'Artworks', 'Journey']);
+    expect(links.map(a => a.getAttribute('href'))).toEqual(['/v2', '/v2/artworks', '/v2/journey', '/v2/engineering']);
+    expect(links.map(a => a.textContent.trim())).toEqual(['Index', 'Artworks', 'Journey', 'Engineering']);
   });
 
   it('v1 へのリンクは置きません。リンクはすべて v2 の中へ向かいます', () => {

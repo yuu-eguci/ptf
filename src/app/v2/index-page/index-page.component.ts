@@ -15,9 +15,9 @@ export class V2IndexPageComponent implements AfterViewInit, OnDestroy {
   // 目印のラベルは、各セクションの見出しと同じ文言にします。
   readonly sections = [
     { id: 'intro', label: 'I\'m Flexible' },
-    { id: 'engineering', label: 'Engineering' },
     { id: 'artworks', label: 'Artworks' },
     { id: 'journey', label: 'Homeless journey' },
+    { id: 'engineering', label: 'Engineering' },
     { id: 'author', label: 'Written by' },
   ];
 

@@ -21,11 +21,22 @@ describe('V2ArtworksPageComponent', () => {
     fixture.detectChanges();
   });
 
-  it('全 56 枚の画像をギャラリーに並べます', () => {
-    const imgs: HTMLImageElement[] = Array.from(fixture.nativeElement.querySelectorAll('.gallery-grid img'));
-    expect(imgs.length).toBe(56);
-    expect(imgs[0].getAttribute('src')).toBe('/assets/img/art-img/0.webp');
-    expect(imgs[0].getAttribute('alt')).toBe('Artwork 1');
+  it('全 56 枚の画像を、元の順と alt のまま一覧 (ギャラリー) に並べます', () => {
+    const imgs: HTMLImageElement[] = Array.from(fixture.nativeElement.querySelectorAll('.gallery-grid .gallery-grid-item img'));
+    expect(imgs.map(img => img.getAttribute('src'))).toEqual(Array.from({ length: 56 }, (_, i) => `/assets/img/art-img/${i}.webp`));
+    expect(imgs.map(img => img.getAttribute('alt'))).toEqual(Array.from({ length: 56 }, (_, i) => `Artwork ${i + 1}`));
+    expect(imgs.every(img => img.getAttribute('loading') === 'lazy')).toBe(true);
+  });
+
+  it('一覧は普通にスクロールし、ホイールを 1 画面ずつの移動に使いません', () => {
+    const wheel = new WheelEvent('wheel', { deltaY: 100, cancelable: true });
+    window.dispatchEvent(wheel);
+    expect(wheel.defaultPrevented).toBe(false);
+    expect(document.documentElement.classList.contains('has-sections')).toBe(false);
+  });
+
+  it('ページの下に作者のカードを置きます', () => {
+    expect(fixture.nativeElement.querySelector('app-v2-author-area')).not.toBeNull();
   });
 
   it('すべての画像を、ページの並び順のまま全画面表示で開きます', () => {

@@ -100,6 +100,17 @@ describe('SectionPager', () => {
     expect(y).toBe(800);
   });
 
+  it('1 画面の移動は、もたつかないよう 600ms で終えます', () => {
+    wheel(100);
+    frames.step();
+    frames.step(500);
+    expect(y).toBeLessThan(800);
+
+    frames.step(100);
+    expect(y).toBe(800);
+    expect(frames.pending).toBe(0);
+  });
+
   it('1 回の操作で続けて届くホイール (トラックパッドの慣性など) では、1 セクションしか進みません', () => {
     wheel(30);
     for (let i = 0; i < 80; i++) {

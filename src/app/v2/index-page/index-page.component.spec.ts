@@ -9,7 +9,7 @@ import { REDUCED_MOTION } from '../motion/motion';
 import { FakeFrames, FakeIntersectionObserver, stubMedia } from '../motion/testing';
 import { V2IndexPageComponent } from './index-page.component';
 
-const SECTION_IDS = ['intro', 'engineering', 'artworks', 'journey', 'author'];
+const SECTION_IDS = ['intro', 'artworks', 'journey', 'engineering', 'author'];
 
 describe('V2IndexPageComponent', () => {
   let fixture: ComponentFixture<V2IndexPageComponent>;
@@ -49,14 +49,15 @@ describe('V2IndexPageComponent', () => {
     expect(section('author').querySelector('app-v2-author-area')).not.toBeNull();
   });
 
-  it('各コンテンツへのリンクと説明文を、これまでの文言のまま出します', () => {
+  it('各コンテンツを Artworks、Homeless journey、Engineering の順に、通し番号とリンクと説明文を付けて出します', () => {
     const contents = [
-      ['engineering', '/v2/engineering', 'Engineering', 'Skills, development flow and projects as a full stack web developer'],
-      ['artworks', '/v2/artworks', 'Artworks', 'I write, I draw, I paint, I create and I develop'],
-      ['journey', '/v2/journey', 'Homeless journey', 'Have you ever seen people who travel homeless?'],
+      ['artworks', '01', '/v2/artworks', 'Artworks', 'I write, I draw, I paint, I create and I develop'],
+      ['journey', '02', '/v2/journey', 'Homeless journey', 'Have you ever seen people who travel homeless?'],
+      ['engineering', '03', '/v2/engineering', 'Engineering', 'Skills, development flow and projects as a full stack web developer'],
     ];
-    contents.forEach(([id, href, title, description]) => {
+    contents.forEach(([id, number, href, title, description]) => {
       const item = section(id);
+      expect(item.querySelector('app-v2-index-item').getAttribute('number')).toBe(number);
       expect(item.querySelector('h2').textContent.trim()).toBe(title);
       expect(item.textContent).toContain(description);
       expect(item.querySelector(`a[href="${href}"]`)).not.toBeNull();
@@ -70,9 +71,9 @@ describe('V2IndexPageComponent', () => {
     expect(urls.length).toBe(5);
     urls.forEach(url => expect(url).toMatch(/^\/assets\/img\/.+\.webp$/));
     expect(images).toEqual([
-      '/assets/img/bg-img/page-header-1.webp',
       '/assets/img/bg-img/page-header-2.webp',
       '/assets/img/bg-img/page-header-3.webp',
+      '/assets/img/bg-img/page-header-1.webp',
     ]);
   });
 
@@ -86,7 +87,7 @@ describe('V2IndexPageComponent', () => {
     const links: HTMLAnchorElement[] = Array.from(root.querySelectorAll('nav.section-nav a'));
     expect(root.querySelector('nav.section-nav').getAttribute('aria-label')).toBe('Sections');
     expect(links.map(a => a.getAttribute('href'))).toEqual(SECTION_IDS.map(id => `/v2#${id}`));
-    expect(links.map(a => a.textContent.trim())).toEqual(['I\'m Flexible', 'Engineering', 'Artworks', 'Homeless journey', 'Written by']);
+    expect(links.map(a => a.textContent.trim())).toEqual(['I\'m Flexible', 'Artworks', 'Homeless journey', 'Engineering', 'Written by']);
   });
 
   it('画面の中央に来たセクションを現在地にし、登場の動きを始めます', () => {

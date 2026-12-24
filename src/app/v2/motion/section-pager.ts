@@ -1,7 +1,7 @@
 import { prefersReducedMotion } from './motion';
 
 // 次のセクションへ移るのにかける時間 (ms) です。
-export const DURATION = 900;
+export const DURATION = 600;
 // ホイールがこの時間 (ms) 止まったら、ひと続きの操作が終わったとみなします。
 export const QUIET = 200;
 // 画面の大きさが変わってから、セクションの先頭にそろえるまで待つ時間 (ms) です。

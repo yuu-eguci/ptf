@@ -162,6 +162,14 @@ button:focus-visible
     color: var(--color-on-accent)
     transform: translateY(-3px)
     box-shadow: 0 18px 28px -14px rgba(47, 74, 158, 0.8)
+  // 並べたときの 2 つ目以降のボタンです。
+  &--outline
+    color: var(--color-accent)
+    background-color: transparent
+    box-shadow: inset 0 0 0 2px var(--color-accent)
+    &:hover
+      color: var(--color-accent)
+      box-shadow: inset 0 0 0 2px var(--color-accent), 0 18px 28px -14px rgba(47, 74, 158, 0.5)
 
 // 画像の枠です。中の 2 枚の幕は、登場の動きで横へ抜けます。
 .frame
@@ -605,16 +613,37 @@ html:has(dialog[open])
   background-color: var(--color-bg)
   border-radius: 999px
 
-// 高さの違う画像を CSS だけで石積み状に並べます。
+// 画像を左から右、上から下へ、元の順のまま格子状に並べます。
+// 画像はすべて同じ縦横比 (4:3) なので、石積みにせず行をそろえます。
 .gallery-grid
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr))
+  gap: 20px
   max-width: 1600px
   margin: 0 auto
   padding: clamp(48px, 6vw, 80px) var(--gutter) 0
-  columns: 4 240px
-  column-gap: 20px
-  .gallery-grid-item
-    break-inside: avoid
-    margin-bottom: 20px
+  // 狭い画面でも 2 列にして、何枚かを一度に見渡せるようにします。
+  @media (max-width: 600px)
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    gap: 12px
+  // 絵や写真は切り取らずに見せるので、一覧では画像を拡大しません。
+  .portfolio-img:hover img,
+  .portfolio-img:focus-visible img
+    transform: none
+
+// 一覧の画像は、スクロールして画面に入るときに下からふわりと現れます。
+// スクロールに合わせて CSS だけで動かし、スクロールそのものには手を加えません。
+@supports (animation-timeline: view())
+  @media (prefers-reduced-motion: no-preference)
+    .gallery-grid-item
+      animation: gallery-item-in linear both
+      animation-timeline: view()
+      animation-range: entry 0% entry 80%
+
+@keyframes gallery-item-in
+  from
+    opacity: 0
+    transform: translateY(40px)
 
 .portfolio-img
   position: relative

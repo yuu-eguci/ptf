@@ -33,8 +33,15 @@ describe('V2HeroAreaComponent', () => {
     expect(slide.style.backgroundImage).toBe('');
   });
 
-  it('連絡先のメールリンクを出します', () => {
-    const mail: HTMLAnchorElement = fixture.nativeElement.querySelector('a[href^="mailto:"]');
-    expect(mail.getAttribute('href')).toBe('mailto:yuu.eguci@gmail.com');
+  it('連絡先として GitHub と Facebook へのリンクを出し、メールのリンクは出しません', () => {
+    const links: HTMLAnchorElement[] = Array.from(fixture.nativeElement.querySelectorAll('a'));
+    expect(links.map(a => [a.textContent.trim(), a.getAttribute('href')])).toEqual([
+      ['GitHub', 'https://github.com/yuu-eguci'],
+      ['Facebook', 'https://www.facebook.com/yuu.eguci'],
+    ]);
+    links.forEach(a => {
+      expect(a.target).toBe('_blank');
+      expect(a.rel).toContain('noopener');
+    });
   });
 });
