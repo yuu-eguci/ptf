@@ -37,6 +37,18 @@ test('作品画像には、足した余白を切り落とした縦長の画像�
   assert.deepEqual(sizeOf('src/assets/img/art-img/0.webp'), [600, 450]);
 });
 
+test('横長の作品 (写真や風景画など) 以外は、足した白い余白を切り落とし、縦長の画像として置きます', () => {
+  // 横長の構図の作品です。これ以外に横長の画像があれば、余白が残っています。
+  const landscape = [0, 2, 4, 13, 14, 15, 17, 18];
+  const sizes = Array.from({ length: countOf('src/assets/img/art-img/') }, (_, i) => sizeOf(`src/assets/img/art-img/${i}.webp`));
+  const wide = sizes.flatMap(([width, height], i) => width > height ? [i] : []);
+  assert.deepEqual(wide, landscape);
+  // 白い紙に描いた縦長の絵も、絵の外側の余白を切り落としてあります。
+  assert.deepEqual(sizeOf('src/assets/img/art-img/9.webp'), [343, 450]);
+  assert.deepEqual(sizeOf('src/assets/img/art-img/29.webp'), [361, 450]);
+  assert.deepEqual(sizeOf('src/assets/img/art-img/47.webp'), [312, 450]);
+});
+
 test('旅の写真は、どれも一覧で使う 600x450 のままです', () => {
   const sizes = Array.from({ length: countOf('src/assets/img/journey-img/') }, (_, i) => sizeOf(`src/assets/img/journey-img/${i}.webp`));
   assert.equal(sizes.length, 20);
